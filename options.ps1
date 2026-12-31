@@ -94,7 +94,7 @@ function Invoke-Chip { if ($cfg.chip -is [string]) { & $chipActs[$cfg.chip].Run 
 
 function Close-Options {
   if (-not $script:optWin) { return }
-  $o = $script:optWin; $script:optWin = $null; $o.Close(); Save-Data; Request-Trim
+  $o = $script:optWin; $script:optWin = $null; $script:batteryRows = $null; $o.Close(); Save-Data; Request-Trim
 }
 # kéo bảng ở mọi chỗ trống; trên nút và thanh trượt thì không (DragMove nuốt mất cú nhả chuột nên nút sẽ không chạy)
 function Test-DragSpot($el) {
@@ -103,6 +103,14 @@ function Test-DragSpot($el) {
     $el = $el -is [Windows.Media.Visual] ? [Windows.Media.VisualTreeHelper]::GetParent($el) : $el.Parent
   }
   $true
+}
+function Update-BatteryRows {
+  $script:batteryRows.Children.Clear()
+  if (!$cfg.battery) { return }
+  foreach ($b in $script:batts) {   # pin các thiết bị đọc được
+    $col = $b.Charging -or $b.Percent -gt 50 ? '#50DC96' : ($b.Percent -gt 20 ? '#FFD23F' : '#FF6B6B')
+    $row = Add-Line2 $script:batteryRows 0xE83F (Format-Device $b.Name) (New-Label ("$($b.Percent)%" + ($b.Charging ? ' ⚡' : '')) 11 $col) { } $null; $row.Cursor = 'Arrow'; $row.ToolTip = $b.Name
+  }
 }
 function Show-Options {
   Close-Launcher; Close-Options; $pics = Get-PetPics
@@ -130,14 +138,13 @@ function Update-Options {
   $connected = [bool]$cfg.icalUrl
   $status = New-Label (Tr ($connected ? 'Connected' : 'Not connected')) 11 ($connected ? '#50DC96' : '#979C8E')
   [void](Add-Line2 $sp 0xE71B 'Google Calendar' $status { Close-Options; Set-Calendar } $null)
-  foreach ($b in $script:batts) {   # pin các thiết bị đọc được
-    $col = $b.Charging -or $b.Percent -gt 50 ? '#50DC96' : ($b.Percent -gt 20 ? '#FFD23F' : '#FF6B6B')
-    $row = Add-Line2 $sp 0xE83F (Format-Device $b.Name) (New-Label ("$($b.Percent)%" + ($b.Charging ? ' ⚡' : '')) 11 $col) { } $null; $row.Cursor = 'Arrow'; $row.ToolTip = $b.Name
-  }
+  $script:batteryRows = [Windows.Controls.StackPanel]::new()
+  [void]$sp.Children.Add($script:batteryRows)
+  Update-BatteryRows
   Add-Line $sp
   # chọn bé bằng hình
   $cap = New-Label (Tr $pet.Name) 12 '#F2D896'; $cap.FontWeight = 'SemiBold'; $cap.HorizontalAlignment = 'Center'; $cap.Margin = '0,0,0,6'; [void]$sp.Children.Add($cap)
-  $row = [Windows.Controls.Primitives.UniformGrid]@{ Columns = 6 }
+  $row = [Windows.Controls.Primitives.UniformGrid]@{ Columns = [Math]::Min(6, $skins.Count) }
   foreach ($id in $skins.Keys) {
     $me = $id -eq $script:skin
     $g = [Windows.Controls.Grid]@{ Width = 44; Height = 44; Margin = '0,1'; Cursor = 'Hand'; Tag = $id; ToolTip = (Tr $skins[$id].Name); Background = 'Transparent'; Opacity = ($me ? 1.0 : 0.72) }
@@ -211,7 +218,6 @@ function Update-Options {
 function Set-Toggle([string]$key, [bool]$on) {
   $cfg[$key] = $on
   if ($key -eq 'onTop' -and -not $on) { Talk 'Okay, I''ll wait on the desktop.' }
-  if ($key -eq 'battery') { $script:batts = @(); $script:battNext = Get-Date }
   if ($key -eq 'dodge' -and $on -and [Windows.Forms.Screen]::AllScreens.Count -lt 2) { Talk 'Only one screen here, so I''ll stay put.' }
 }
 $w.Add_MouseRightButtonUp({ $_.Handled = $true; Wake; Show-Options })

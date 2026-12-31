@@ -1,7 +1,7 @@
 # Bé Đậu Hũ Lửa — pet nổi trên mọi cửa sổ, giao diện Liquid Glass neon.
 # Kéo: di chuyển · Bấm: kho shortcut vòng cung (launcher.ps1), trong đó có Chat và Kính lúp (magnifier.ps1) · Bấm đúp: phiên chat Claude gần nhất trong VS Code · Nút tròn dưới chân: tùy chọn · Chuột phải: bảng tùy chọn (options.ps1)
 # -Demo: chạy qua các trạng thái, lưu ảnh %TEMP%\pet_demo_*.png rồi tự thoát (để soát giao diện, không đụng data.json)
-# -Demo -DemoSkin axo|ghost|tofu|neon|mini|launch|lens: bản thử ngắn chỉ cho phần đó
+# -Demo -DemoSkin axo|ghost|wukong|neon|mini|launch|lens: bản thử ngắn chỉ cho phần đó
 param([switch]$Demo, [string]$DemoSkin, [switch]$PrivatePack)
 Add-Type -AssemblyName PresentationCore, PresentationFramework, System.Windows.Forms
 # Vẽ bằng CPU: khi vẽ bằng GPU, cửa sổ trong suốt có lúc mất hình dù pet vẫn chạy
@@ -149,127 +149,7 @@ $petXaml = @'
         <RotateTransform x:Name="Tilt" CenterX="60" CenterY="140"/>
         <TranslateTransform x:Name="Bob"/>
       </TransformGroup></Canvas.RenderTransform>
-      <!-- ===== Bé 1: Đậu Hũ Lửa ===== -->
-      <Canvas x:Name="SkinTofu">
-
-      <!-- lửa 3 lớp + quầng sáng -->
-      <Canvas>
-        <Canvas.RenderTransform><ScaleTransform x:Name="Flame" CenterX="62" CenterY="34"/></Canvas.RenderTransform>
-        <Canvas.Effect><DropShadowEffect Color="#FF6A1F" BlurRadius="30" ShadowDepth="0" Opacity="0.95"/></Canvas.Effect>
-        <Path Data="M 28,36 C 18,24 22,10 30,2 C 30,10 34,14 38,14 C 36,0 44,-14 52,-22 C 52,-12 56,-6 60,-4 C 60,-20 66,-34 62,-46 C 74,-36 80,-22 78,-8 C 82,-12 86,-18 86,-26 C 96,-12 98,4 92,16 C 96,14 100,10 102,4 C 106,18 102,30 94,36 Z">
-          <Path.Fill><LinearGradientBrush StartPoint="0.5,1" EndPoint="0.5,0"><GradientStop Color="#FFB347" Offset="0"/><GradientStop Color="#FF7A1F" Offset="0.45"/><GradientStop Color="#E8381A" Offset="1"/></LinearGradientBrush></Path.Fill>
-        </Path>
-        <Path Data="M 38,36 C 30,26 34,14 40,8 C 41,14 44,17 47,17 C 46,6 52,-4 58,-12 C 59,-4 62,0 65,1 C 66,-10 70,-18 70,-26 C 80,-16 84,-4 80,8 C 84,6 88,2 89,-2 C 96,12 92,28 86,36 Z">
-          <Path.Fill><LinearGradientBrush StartPoint="0.5,1" EndPoint="0.5,0"><GradientStop Color="#FFE07A" Offset="0"/><GradientStop Color="#FFA53A" Offset="0.6"/><GradientStop Color="#FF7A1F" Offset="1"/></LinearGradientBrush></Path.Fill>
-        </Path>
-        <Path Data="M 48,36 C 42,28 46,18 52,12 C 53,18 56,20 58,20 C 58,12 62,6 66,0 C 72,10 76,20 74,28 C 77,26 79,24 80,22 C 83,28 80,34 76,36 Z">
-          <Path.Fill><LinearGradientBrush StartPoint="0.5,1" EndPoint="0.5,0"><GradientStop Color="#FFFDEB" Offset="0"/><GradientStop Color="#FFF0A0" Offset="0.5"/><GradientStop Color="#FFD060" Offset="1"/></LinearGradientBrush></Path.Fill>
-        </Path>
-      </Canvas>
-
-      <!-- tay (vẽ trước thân để vai nằm sau khối) -->
-      <Rectangle Canvas.Left="-6" Canvas.Top="74" Width="14" Height="30" RadiusX="7" RadiusY="7">
-        <Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#E2CDA6" Offset="0"/><GradientStop Color="#FFF6E4" Offset="1"/></LinearGradientBrush></Rectangle.Fill>
-        <Rectangle.RenderTransform><RotateTransform x:Name="ArmLRot" CenterX="7" CenterY="4"/></Rectangle.RenderTransform>
-      </Rectangle>
-      <Rectangle Canvas.Left="114" Canvas.Top="68" Width="13" Height="28" RadiusX="6.5" RadiusY="6.5">
-        <Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#D9C298" Offset="0"/><GradientStop Color="#BFA474" Offset="1"/></LinearGradientBrush></Rectangle.Fill>
-        <Rectangle.RenderTransform><RotateTransform x:Name="ArmRRot" CenterX="6.5" CenterY="4"/></Rectangle.RenderTransform>
-      </Rectangle>
-
-      <!-- chân + bóng tiếp đất -->
-      <Ellipse Canvas.Left="26" Canvas.Top="134" Width="22" Height="7" Fill="#55000000"/>
-      <Ellipse Canvas.Left="66" Canvas.Top="134" Width="22" Height="7" Fill="#55000000"/>
-      <Rectangle Canvas.Left="28" Canvas.Top="120" Width="18" Height="18" RadiusX="6" RadiusY="6">
-        <Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#F6EAD2" Offset="0"/><GradientStop Color="#CDB78E" Offset="1"/></LinearGradientBrush></Rectangle.Fill>
-      </Rectangle>
-      <Rectangle Canvas.Left="68" Canvas.Top="120" Width="18" Height="18" RadiusX="6" RadiusY="6">
-        <Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#EFE1C6" Offset="0"/><GradientStop Color="#C4AC80" Offset="1"/></LinearGradientBrush></Rectangle.Fill>
-      </Rectangle>
-
-      <!-- khối đậu hũ: mặt trên (ánh lửa) · mặt bên (tối) · mặt trước (sáng góc trên trái) -->
-      <!-- khối đậu hũ bo cạnh: lớp nền theo hình bao (bo góc) làm gờ cạnh; ba mặt lùi vào ~1.5 để lộ gờ, không chỗ nào hở -->
-      <Path Data="M 8,119 L 8,45 Q 8,38 13.5,33.7 L 20.5,28.3 Q 26,24 33,24 L 111,24 Q 118,24 118,31 L 118,105 Q 118,112 112.5,116.3 L 105.5,121.7 Q 100,126 93,126 L 15,126 Q 8,126 8,119 Z">
-        <Path.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#FFF6E4" Offset="0"/><GradientStop Color="#EAD6B0" Offset="0.55"/><GradientStop Color="#BFA273" Offset="1"/></LinearGradientBrush></Path.Fill>
-      </Path>
-      <Path Data="M 98.5,36.6 L 15,36.6 Q 10,36.6 13.8,33.6 L 20.8,28.2 Q 26,24.2 33,24.2 L 111,24.2 Q 116,24.2 112.4,27.2 Z">
-        <Path.Fill><RadialGradientBrush Center="0.5,0.55" GradientOrigin="0.5,0.55" RadiusX="0.65" RadiusY="1"><GradientStop Color="#FFDCA6" Offset="0"/><GradientStop Color="#FDF0D6" Offset="0.7"/><GradientStop Color="#F8E8CB" Offset="1"/></RadialGradientBrush></Path.Fill>
-      </Path>
-      <Path Data="M 101.6,38.4 L 112.4,30.1 Q 117.8,26 117.8,32 L 117.8,105 Q 117.8,111 113,114.8 L 106.4,120 Q 101.6,123.7 101.6,118 Z">
-        <Path.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="1,0.3"><GradientStop Color="#E4CEA5" Offset="0"/><GradientStop Color="#C7AC7E" Offset="1"/></LinearGradientBrush></Path.Fill>
-      </Path>
-      <Line X1="117" Y1="30" X2="117" Y2="106" StrokeThickness="2"><Line.Stroke><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#CCFFA54A" Offset="0"/><GradientStop Color="#00FFA54A" Offset="1"/></LinearGradientBrush></Line.Stroke></Line>
-      <Path Data="M 15,39.6 L 98.6,39.6 L 98.6,118.5 Q 98.6,124.6 92.5,124.6 L 16,124.6 Q 9.4,124.6 9.4,118 L 9.4,46 Q 9.4,39.6 15,39.6 Z">
-        <Path.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#FFFAEE" Offset="0"/><GradientStop Color="#F6E9CF" Offset="0.45"/><GradientStop Color="#E1CBA2" Offset="1"/></LinearGradientBrush></Path.Fill>
-      </Path>
-      <Path IsHitTestVisible="False" Data="M 15,39.6 L 98.6,39.6 L 98.6,118.5 Q 98.6,124.6 92.5,124.6 L 16,124.6 Q 9.4,124.6 9.4,118 L 9.4,46 Q 9.4,39.6 15,39.6 Z">
-        <Path.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#70FFA64D" Offset="0"/><GradientStop Color="#00FFA64D" Offset="0.35"/><GradientStop Color="#00A07840" Offset="0.7"/><GradientStop Color="#40A07840" Offset="1"/></LinearGradientBrush></Path.Fill>
-      </Path>
-      <Ellipse Canvas.Left="12" Canvas.Top="42" Width="40" Height="20" IsHitTestVisible="False">
-        <Ellipse.Fill><RadialGradientBrush><GradientStop Color="#A0FFFFFF" Offset="0"/><GradientStop Color="#00FFFFFF" Offset="1"/></RadialGradientBrush></Ellipse.Fill>
-      </Ellipse>
-      <Path Data="M 15,38.3 L 99,38.3 L 111.5,28.6" Stroke="#C8FFFFFF" StrokeThickness="1.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
-      <!-- lỗ đậu: viền sáng dưới + lõm tối -->
-      <Ellipse Canvas.Left="16" Canvas.Top="105" Width="7" Height="6" Fill="#FFF8EA"/><Ellipse Canvas.Left="16" Canvas.Top="104" Width="7" Height="5.5" Fill="#D6BF94"/>
-      <Ellipse Canvas.Left="86" Canvas.Top="99" Width="6" Height="5" Fill="#FBEFD8"/><Ellipse Canvas.Left="86" Canvas.Top="98" Width="6" Height="4.5" Fill="#CDB487"/>
-      <Ellipse Canvas.Left="40" Canvas.Top="115" Width="5" Height="4.5" Fill="#F8EBD2"/><Ellipse Canvas.Left="40" Canvas.Top="114" Width="5" Height="4" Fill="#CCB285"/>
-      <Ellipse Canvas.Left="78" Canvas.Top="113" Width="4" Height="4" Fill="#F5E6CA"/><Ellipse Canvas.Left="78" Canvas.Top="112" Width="4" Height="3.5" Fill="#C8AD7F"/>
-      <Ellipse Canvas.Left="20" Canvas.Top="49" Width="5" Height="4" Fill="#E2CDA6"/>
-      <Ellipse Canvas.Left="106" Canvas.Top="56" Width="4" Height="7" Fill="#B39769"/>
-      <Ellipse Canvas.Left="110" Canvas.Top="96" Width="3" Height="6" Fill="#B39769"/>
-      <!-- lửa nhỏ góc trái + huy hiệu lửa mặt bên -->
-      <Path Data="M 6,50 C -2,40 2,30 6,22 C 7,30 12,32 13,38 C 15,44 11,52 6,50 Z">
-        <Path.Fill><LinearGradientBrush StartPoint="0.5,1" EndPoint="0.5,0"><GradientStop Color="#FFE07A" Offset="0"/><GradientStop Color="#FF7A1F" Offset="1"/></LinearGradientBrush></Path.Fill>
-        <Path.Effect><DropShadowEffect Color="#FF6A1F" BlurRadius="12" ShadowDepth="0" Opacity="0.9"/></Path.Effect>
-      </Path>
-      <Path Data="M 109,90 C 103,82 106,74 110,68 C 111,74 115,76 115,81 C 116,87 113,91 109,90 Z">
-        <Path.Fill><LinearGradientBrush StartPoint="0.5,1" EndPoint="0.5,0"><GradientStop Color="#FFE07A" Offset="0"/><GradientStop Color="#FF6A1F" Offset="1"/></LinearGradientBrush></Path.Fill>
-        <Path.Effect><DropShadowEffect Color="#FF6A1F" BlurRadius="10" ShadowDepth="0" Opacity="0.9"/></Path.Effect>
-      </Path>
-      <!-- ớt -->
-      <Path Data="M 74,30 C 82,35 94,33 104,24 C 103,31 94,40 80,38 C 76,37 73,34 74,30 Z">
-        <Path.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#FF5A45" Offset="0"/><GradientStop Color="#B3160D" Offset="1"/></LinearGradientBrush></Path.Fill>
-      </Path>
-      <Path Data="M 80,33 C 86,35 93,33 99,28" Stroke="#B0FFFFFF" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
-      <Ellipse Canvas.Left="100" Canvas.Top="21" Width="7" Height="5" Fill="#3E9A2E"/>
-      <Path Data="M 104,23 C 106,19 109,18 112,19" Stroke="#4CAF3A" StrokeThickness="3" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
-
-      <!-- mặt -->
-      <Path Data="M 26,62 C 28,55 33,53 36,47 C 37,53 41,54 43,52 C 43,57 41,61 37,62 Z">
-        <Path.Fill><LinearGradientBrush StartPoint="0.5,1" EndPoint="0.5,0"><GradientStop Color="#FFD060" Offset="0"/><GradientStop Color="#FF5A1F" Offset="1"/></LinearGradientBrush></Path.Fill>
-      </Path>
-      <Path Data="M 84,62 C 82,55 77,53 74,47 C 73,53 69,54 67,52 C 67,57 69,61 73,62 Z">
-        <Path.Fill><LinearGradientBrush StartPoint="0.5,1" EndPoint="0.5,0"><GradientStop Color="#FFD060" Offset="0"/><GradientStop Color="#FF5A1F" Offset="1"/></LinearGradientBrush></Path.Fill>
-      </Path>
-      <Canvas>
-        <Canvas.RenderTransform><TransformGroup><ScaleTransform x:Name="Blink" CenterX="55" CenterY="73"/><TranslateTransform x:Name="Look"/></TransformGroup></Canvas.RenderTransform>
-        <Canvas x:Name="EyeL">
-          <Ellipse Canvas.Left="28" Canvas.Top="64" Width="16" Height="19"><Ellipse.Fill><RadialGradientBrush GradientOrigin="0.4,0.3"><GradientStop Color="#6B4630" Offset="0"/><GradientStop Color="#1A0D06" Offset="1"/></RadialGradientBrush></Ellipse.Fill></Ellipse>
-          <Ellipse Canvas.Left="31" Canvas.Top="67" Width="6" Height="6" Fill="White"/><Ellipse Canvas.Left="38" Canvas.Top="76" Width="3" Height="3" Fill="#CCFFFFFF"/>
-        </Canvas>
-        <Canvas x:Name="EyeR">
-          <Ellipse Canvas.Left="66" Canvas.Top="64" Width="16" Height="19"><Ellipse.Fill><RadialGradientBrush GradientOrigin="0.4,0.3"><GradientStop Color="#6B4630" Offset="0"/><GradientStop Color="#1A0D06" Offset="1"/></RadialGradientBrush></Ellipse.Fill></Ellipse>
-          <Ellipse Canvas.Left="69" Canvas.Top="67" Width="6" Height="6" Fill="White"/><Ellipse Canvas.Left="76" Canvas.Top="76" Width="3" Height="3" Fill="#CCFFFFFF"/>
-        </Canvas>
-      </Canvas>
-      <Path x:Name="ArcL" Data="M 28,76 Q 36,64 44,76" Stroke="#2A1A12" StrokeThickness="3.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed"/>
-      <Path x:Name="ArcR" Data="M 66,76 Q 74,64 82,76" Stroke="#2A1A12" StrokeThickness="3.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed"/>
-      <Path x:Name="LineL" Data="M 28,72 Q 36,79 44,72" Stroke="#2A1A12" StrokeThickness="3" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed"/>
-      <Path x:Name="LineR" Data="M 66,72 Q 74,79 82,72" Stroke="#2A1A12" StrokeThickness="3" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed"/>
-      <Ellipse Canvas.Left="13" Canvas.Top="83" Width="24" Height="13"><Ellipse.Fill><RadialGradientBrush><GradientStop Color="#B0FF8A96" Offset="0"/><GradientStop Color="#00FF8A96" Offset="1"/></RadialGradientBrush></Ellipse.Fill></Ellipse>
-      <Ellipse Canvas.Left="74" Canvas.Top="83" Width="24" Height="13"><Ellipse.Fill><RadialGradientBrush><GradientStop Color="#B0FF8A96" Offset="0"/><GradientStop Color="#00FF8A96" Offset="1"/></RadialGradientBrush></Ellipse.Fill></Ellipse>
-      <Path Data="M 19,91 l 2,-3.5 M 24,91 l 2,-3.5 M 29,91 l 2,-3.5 M 80,91 l 2,-3.5 M 85,91 l 2,-3.5 M 90,91 l 2,-3.5" Stroke="#D9707C" StrokeThickness="1.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
-      <Canvas x:Name="MouthOpen">
-        <Path Data="M 46,84 Q 55,101 64,84 Q 55,87 46,84 Z" Fill="#5B1717"/>
-        <Ellipse Canvas.Left="51" Canvas.Top="90" Width="8" Height="5" Fill="#F27A8A"/>
-      </Canvas>
-      <Path x:Name="MouthSmile" Data="M 48,86 Q 55,92 62,86" Stroke="#4A1A12" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed"/>
-      <Ellipse x:Name="MouthO" Canvas.Left="51" Canvas.Top="84" Width="8" Height="10" Fill="#5B1717" Visibility="Collapsed">
-        <Ellipse.RenderTransform><ScaleTransform x:Name="MouthOS" CenterX="4" CenterY="5"/></Ellipse.RenderTransform>
-      </Ellipse>
-      <Path x:Name="MouthFlat" Data="M 50,88 Q 55,90 60,88" Stroke="#4A1A12" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Visibility="Collapsed"/>
-      </Canvas>
-      <!-- ===== Bé 2: Ma Cọc Cằn — khối đậu hũ ma trắng xanh, vạt áo lượn sóng, hào quang, khoanh tay, 💢 ===== -->
+      <!-- ===== Bé 1: Ma Cọc Cằn — khối đậu hũ ma trắng xanh, vạt áo lượn sóng, hào quang, khoanh tay, 💢 ===== -->
       <Canvas x:Name="SkinGhost" Visibility="Collapsed">
         <Canvas><Canvas.RenderTransform><ScaleTransform x:Name="FlameG"/></Canvas.RenderTransform></Canvas>
         <!-- hào quang -->
@@ -370,7 +250,7 @@ $petXaml = @'
         <!-- bé ma không có tay: giữ 2 phép xoay rỗng vì vòng hoạt hình dùng chung tên ArmLRot/ArmRRot -->
         <Canvas><Canvas.RenderTransform><TransformGroup><RotateTransform x:Name="ArmLRotG"/><RotateTransform x:Name="ArmRRotG"/></TransformGroup></Canvas.RenderTransform></Canvas>
       </Canvas>
-      <!-- ===== Bé 3: Bubbly Axolotl — kỳ nhông hồng: mang san hô phất phơ, đuôi có màng, bong bóng (hậu tố A) ===== -->
+      <!-- ===== Bé 2: Bubbly Axolotl — kỳ nhông hồng: mang san hô phất phơ, đuôi có màng, bong bóng (hậu tố A) ===== -->
       <Canvas x:Name="SkinAxo" Visibility="Collapsed">
         <Canvas><Canvas.RenderTransform><ScaleTransform x:Name="FlameA"/></Canvas.RenderTransform></Canvas>
         <Canvas x:Name="StarsA1"><Path Data="M 0,-6 Q 0.8,-0.8 5,0 Q 0.8,0.8 0,6 Q -0.8,0.8 -5,0 Q -0.8,-0.8 0,-6 Z" Fill="#FFE2A8"><Path.RenderTransform><TransformGroup><ScaleTransform ScaleX="1" ScaleY="1"/><TranslateTransform X="8" Y="6"/></TransformGroup></Path.RenderTransform></Path><Path Data="M 0,-6 Q 0.8,-0.8 5,0 Q 0.8,0.8 0,6 Q -0.8,0.8 -5,0 Q -0.8,-0.8 0,-6 Z" Fill="#FFE2A8"><Path.RenderTransform><TransformGroup><ScaleTransform ScaleX="0.8" ScaleY="0.8"/><TranslateTransform X="134" Y="62"/></TransformGroup></Path.RenderTransform></Path></Canvas>
@@ -498,6 +378,7 @@ $petXaml = @'
       <StackPanel Margin="15,11,15,13">
         <DockPanel x:Name="BoardHead">
           <TextBlock x:Name="BoardCount" DockPanel.Dock="Right" Margin="5,0,0,0" Foreground="#979C8E" FontSize="11" VerticalAlignment="Center"/>
+          <Path x:Name="BoardDevice" Width="16" Height="16" Stretch="Uniform" Stroke="#FFAD54" StrokeThickness="1.5" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Margin="0,0,6,0" VerticalAlignment="Center" Visibility="Collapsed"/>
           <Ellipse x:Name="BoardDot" Width="8" Height="8" Fill="#50DC96" Margin="0,0,7,0" VerticalAlignment="Center"/>
           <!-- đồng hồ cát: cát trên vơi / dưới đầy theo thời gian đã qua -->
           <Canvas x:Name="Hourglass" Width="12" Height="16" Margin="0,0,7,0" VerticalAlignment="Center" Visibility="Collapsed">
@@ -598,26 +479,15 @@ $petXaml = @'
 </Window>
 '@
 $w = [Windows.Markup.XamlReader]::Parse($petXaml.Replace('<!--WUKONG-->', $wukongXaml + $heroXaml).Replace('NS', $ns).Replace('STYLES', $styles))
-foreach ($n in 'Ground', 'Squash', 'Tilt', 'Bob', 'Flame', 'ArmLRot', 'ArmRRot', 'Blink', 'Look', 'EyeL', 'EyeR', 'ArcL', 'ArcR', 'LineL', 'LineR',
-  'MouthOpen', 'MouthSmile', 'MouthO', 'MouthOS', 'MouthFlat', 'Fx', 'Board', 'BoardGlow', 'BoardDot', 'BoardTitle', 'BoardCount', 'BoardMsg', 'BoardMsgHL',
+foreach ($n in 'Ground', 'Squash', 'Tilt', 'Bob', 'Fx', 'Board', 'BoardGlow', 'BoardDot', 'BoardDevice', 'BoardTitle', 'BoardCount', 'BoardMsg', 'BoardMsgHL',
   'BtnSnooze', 'BtnOk', 'BtnX', 'BtnMin', 'NavPrev', 'NavNext', 'MiniPill', 'MiniText', 'MiniGlow', 'MiniFillV', 'MiniFill', 'MiniWave', 'MiniDark', 'Chip', 'ChipIcon', 'Bubble', 'Say', 'ClockTime', 'ClockDate', 'Hourglass', 'SandTop', 'SandBot', 'BoardFillV', 'FillPath', 'WavePath', 'Boat', 'BoatR', 'BoatT', 'BoatHull', 'MiniBoat', 'MiniBoatR', 'MiniBoatT', 'BoxS', 'BoxT', 'DateNum', 'BoardHead', 'MsgBox', 'FlipClock', 'BoardBarText', 'BoardBtns') { Set-Variable $n $w.FindName($n) }
 $PetX = 65; $PetY = 150
 # ---------- chọn bé: các tên dùng trong vòng hoạt hình trỏ sang bộ hình đang chọn (xem Part trong $skins) ----------
 $skinParts = 'Flame', 'ArmLRot', 'ArmRRot', 'Blink', 'Look', 'EyeL', 'EyeR', 'ArcL', 'ArcR', 'LineL', 'LineR', 'MouthOpen', 'MouthSmile', 'MouthO', 'MouthOS', 'MouthFlat'
-foreach ($n in 'SkinTofu', 'SkinGhost', 'SkinAxo', 'SkinWukong', 'StaffRot', 'StaffBack', 'StaffFront', 'StaffSpin', 'CapeSk', 'TailRotW', 'CloudW', 'PuffsW', 'StarsW1', 'StarsW2', 'HaloT', 'AngerS', 'Puff', 'PuffT', 'GillLRot', 'GillRRot', 'GillLS', 'GillRS', 'TailRot', 'StarsA1', 'StarsA2', 'Bub', 'BubS', 'BubT', 'BalloonP') { Set-Variable $n $w.FindName($n) }
+foreach ($n in 'SkinGhost', 'SkinAxo', 'SkinWukong', 'StaffRot', 'StaffBack', 'StaffFront', 'StaffSpin', 'CapeSk', 'TailRotW', 'CloudW', 'PuffsW', 'StarsW1', 'StarsW2', 'HaloT', 'AngerS', 'Puff', 'PuffT', 'GillLRot', 'GillRRot', 'GillLS', 'GillRS', 'TailRot', 'StarsA1', 'StarsA2', 'Bub', 'BubS', 'BubT', 'BalloonP') { Set-Variable $n $w.FindName($n) }
 $embers = @(@($w.FindName('E1'), 30, 0), @($w.FindName('E2'), 50, 8), @($w.FindName('E3'), 64, 16), @($w.FindName('E4'), 80, 24), @($w.FindName('E5'), 94, 32))
 $embers = @(foreach ($e in $embers) { ,($e + $e[0].Fill + $e[0].Width) })   # [3] màu gốc, [4] cỡ gốc
 $rnd = [Random]::new()
-$lines = @(
-  'Hot tofu coming through. Back to work!'
-  'Remember to Ctrl+S your project!'
-  'Have a sip of water to cool down.'
-  'Rest your eyes for 20 seconds. Look far away.'
-  'Is the render done yet?'
-  'Fire it up! Almost there!'
-  'Sit up straight!'
-  'I''m tofu, but I''m not soft!'
-)
 $linesGhost = @(
   'Hmph. Stop staring and get to work.'
   'Forgot to Ctrl+S again? Hmm.'
@@ -651,9 +521,6 @@ $linesWukong = @(
 # Mỗi bé một dòng cấu hình; Part = hậu tố tên bộ phận trong XAML; ArmK: hệ số góc tay; Ember: màu hạt bay ($null = màu lửa gốc)
 $brush = { param($a, $b) [Windows.Media.RadialGradientBrush]::new((To-Color $a), (To-Color $b)) }
 $skins = [ordered]@{
-  tofu  = @{ Name = 'Flame Tofu'; Part = ''; Canvas = $SkinTofu; Ground = $Ground.Fill; ArmK = 1.0; Ember = $null; Lines = $lines; Persona = ''
-    Hello = 'Flame Tofu reporting! Click me for shortcuts, right-click for options.'
-    Acts = 'hop', 'wave', 'look', 'dance', 'wink', 'surprise', 'yawn', 'spin', 'sneeze', 'stretch' }
   ghost = @{ Name = 'Grumpy Ghost'; Part = 'G'; Canvas = $SkinGhost; Ground = (& $brush '#7016262B' '#00162626'); ArmK = 1.0; Ember = '#BDF2F6'; Lines = $linesGhost
     Persona = 'Talk a bit grumpy and curt, grumble briefly, but still help thoroughly and accurately.'
     Hello = 'Hmph, Grumpy Ghost here. Click for shortcuts, right-click for options.'
@@ -677,7 +544,7 @@ foreach ($id in $heroes.Keys) {   # các bé trong heroes.ps1: đổi tên bộ 
 }
 $script:auraK = 0.0
 function Set-Skin([string]$k) {
-  if (-not $skins.Contains($k)) { $k = 'tofu' }
+  if (-not $skins.Contains($k)) { $k = 'axo' }
   $script:skin = $k; $script:pet = $skins[$k]
   foreach ($n in $skinParts) { Set-Variable $n $w.FindName($n + $pet.Part) -Scope Script }
   foreach ($o in $skins.Values) { $o.Canvas.Visibility = $o -eq $pet ? 'Visible' : 'Collapsed' }
@@ -690,7 +557,7 @@ function Set-Skin([string]$k) {
 # ---------- dữ liệu: nhắc nhở + link lịch + phiên chat, lưu ở data.json ----------
 $dataFile = $Demo ? "$env:TEMP\pet_demo_data.json" : "$PSScriptRoot\data.json"
 # chatModel: model của Claude ngầm (sonnet nhanh, ít tốn usage; đổi "opus" nếu cần); chatCwd: thư mục Claude ngầm làm việc
-$cfg = @{ icalUrl = ''; leadMinutes = 10; chatSession = ''; chatModel = 'sonnet'; chatCwd = $env:USERPROFILE; petScale = 1.0; petSkin = 'tofu'; apps = $null; dodge = $true; onTop = $true; battery = $true; volume = 0.7; mute = $false; chip = 'vscode'; lang = 'en' }
+$cfg = @{ icalUrl = ''; leadMinutes = 10; chatSession = ''; chatModel = 'sonnet'; chatCwd = $env:USERPROFILE; petScale = 1.0; petSkin = 'axo'; apps = $null; dodge = $true; onTop = $true; battery = $true; volume = 0.7; mute = $false; chip = 'vscode'; lang = 'en' }
 $script:rem = [Collections.ArrayList]::new()
 if (-not $Demo -and (Test-Path $dataFile)) {
   $d = Get-Content $dataFile -Raw | ConvertFrom-Json
@@ -752,9 +619,9 @@ function Set-Face([string]$eyes, [string]$mouth) {
 }
 
 # ---------- bảng thông báo / hẹn giờ trên đầu ----------
-function Push-Note([string]$title, [string]$msg, [switch]$Snooze, [string]$Sound = 'bell') {   # $Sound: alarm, bell, soft (sound.ps1)
+function Push-Note([string]$title, [string]$msg, [switch]$Snooze, [string]$Sound = 'bell', [string]$DeviceIcon = '') {   # $Sound: alarm, bell, soft (sound.ps1)
   Play-Sound $Sound
-  [void]$script:notes.Add([pscustomobject]@{ Title = $title; Msg = $msg; Snooze = [bool]$Snooze; Sound = $Sound; At = (Get-Date); Again = $false })
+  [void]$script:notes.Add([pscustomobject]@{ Title = $title; Msg = $msg; DeviceIcon = $DeviceIcon; Snooze = [bool]$Snooze; Sound = $Sound; At = (Get-Date); Again = $false })
   Wake; Start-Act 'surprise'; $script:burst = 0.8; Update-Board
 }
 function Format-Left([TimeSpan]$x) { if ($x.Ticks -lt 0) { $x = [TimeSpan]::Zero }; $x.TotalHours -ge 1 ? $x.ToString('h\:mm\:ss') : $x.ToString('mm\:ss') }
@@ -858,7 +725,7 @@ function Update-Board {
   if (-not $mode) { $Board.Visibility = 'Collapsed'; return }
   $lv = $live ? 'Visible' : 'Collapsed'; $nv = $live ? 'Collapsed' : 'Visible'
   $BoardFillV.Visibility = $lv; $Boat.Visibility = $lv; $BoardBarText.Visibility = $lv; $Hourglass.Visibility = $lv; $BtnMin.Visibility = $lv; $FlipClock.Visibility = $lv
-  $BoardDot.Visibility = $nv; $BoardBtns.Visibility = $nv
+  $BoardDot.Visibility = $nv; $BoardBtns.Visibility = $nv; $BoardDevice.Visibility = 'Collapsed'
   $NavPrev.Visibility = $NavNext.Visibility = $many ? 'Visible' : 'Collapsed'; $NavPrev.ToolTip = $NavNext.ToolTip = $rest; $BoardCount.Cursor = $many ? 'Hand' : $null
   $BtnX.Visibility = $lv
   $BoardBarText.HorizontalAlignment = 'Center'; $gap = $live ? 24 : 0; $BoardHead.Margin = "$gap,0,$($live ? 14 : 0),0"; $MsgBox.Margin = "$gap,4,0,0"   # cột trống bên trái cho thuyền
@@ -871,6 +738,10 @@ function Update-Board {
     $SandTop.ScaleY = $frac; $SandBot.ScaleY = 1 - $frac; $BoardGlow.Color = To-Color $col
   } else {
     $n = $script:notes[0]
+    if ($n.DeviceIcon) {
+      $BoardDevice.Data = [Windows.Media.Geometry]::Parse($n.DeviceIcon)
+      $BoardDot.Visibility = 'Collapsed'; $BoardDevice.Visibility = 'Visible'
+    }
     $BoardTitle.Text = (Tr $n.Title).ToUpper(); $BoardMsg.Text = Tr $n.Msg; $BoardMsg.Visibility = 'Visible'; $BoardMsgHL.Visibility = 'Collapsed'; $BoardMsg.Foreground = '#F3EEE2'; $BoardTitle.Foreground = '#DCB862'; $script:inkKey = ''
     $BtnSnooze.Visibility = $n.Snooze ? 'Visible' : 'Collapsed'
     $BoardCount.Text = $script:notes.Count -gt 1 ? "+$($script:notes.Count - 1)" : ''; $BoardCount.ToolTip = $script:notes.Count -gt 1 ? (@($script:notes | Select-Object -Skip 1 | ForEach-Object { Tr $_.Msg }) -join "`n") : $null
@@ -1009,7 +880,7 @@ function Open-LastChat {
 
 # ---------- ô chat kính: gõ / nói lệnh ----------
 $chatXaml = @'
-<Window NS Title="Flame Tofu" Width="390" Height="500" Topmost="True" ShowInTaskbar="False" ResizeMode="NoResize"
+<Window NS Title="Desktop Pet" Width="390" Height="500" Topmost="True" ShowInTaskbar="False" ResizeMode="NoResize"
         Background="Transparent" FontFamily="Segoe UI Variable Text, Segoe UI">
   CHROME
   STYLES
@@ -1037,7 +908,7 @@ $chatXaml = @'
             <Ellipse.Effect><DropShadowEffect Color="#50DC96" BlurRadius="10" ShadowDepth="0"/></Ellipse.Effect>
           </Ellipse>
           <StackPanel VerticalAlignment="Center">
-            <TextBlock x:Name="PetName" Text="Flame Tofu" FontSize="15" FontWeight="SemiBold" Foreground="#F2D896"/>
+            <TextBlock x:Name="PetName" FontSize="15" FontWeight="SemiBold" Foreground="#F2D896"/>
             <TextBlock x:Name="Status" Text="Ready" FontSize="11" Foreground="#979C8E"/>
           </StackPanel>
         </DockPanel>
@@ -1108,7 +979,7 @@ function Start-Bg([string]$exe, [string[]]$argv, [string]$cwd = $PSScriptRoot, [
 }
 
 $sysPrompt = @'
-You are "Flame Tofu", a small assistant living on the user's desktop. Reply in English, briefly (a few sentences, no tables).
+You are "{petName}", a small assistant living on the user's desktop. Reply in English, briefly (a few sentences, no tables).
 You may only read files, search and browse the web; never edit files or run commands. For anything that needs editing/running, tell the user to open the VS Code chat.
 When something should be opened so the user can continue, add at the END of the reply, one command per line:
 OPEN: <absolute path to a file/folder, or an https URL>   (opens with the default app / Explorer / browser)
@@ -1135,7 +1006,7 @@ function Send-Chat([string]$text) {
   $argv = @('-p', $text, '--output-format', 'json', '--model', $cfg.chatModel, '--append-system-prompt', $sysPrompt,
     '--allowedTools', 'Read,Glob,Grep,WebSearch,WebFetch', '--disallowedTools', 'Bash,Edit,Write,NotebookEdit,PowerShell',
     '--strict-mcp-config') + $session
-  $argv[7] = $sysPrompt.Replace('Flame Tofu', (Tr $pet.Name)).Replace('Reply in English', ($cfg.lang -eq 'vi' ? 'Reply in Vietnamese' : 'Reply in English')) + "`n" + $pet.Persona
+  $argv[7] = $sysPrompt.Replace('{petName}', (Tr $pet.Name)).Replace('Reply in English', ($cfg.lang -eq 'vi' ? 'Reply in Vietnamese' : 'Reply in English')) + "`n" + $pet.Persona
   $script:claudeJob = Start-Bg $claudeExe $argv $cfg.chatCwd
   $script:pendingTb = Add-Msg 'Thinking…' $false
   $BtnSend.IsEnabled = $false; Set-Status 'Thinking…' '#ECC86E'; Talk 'Let me think…'
@@ -1281,13 +1152,29 @@ function Save-ChatShot {
   $g.CopyFromScreen([int]($chat.Left * $k), [int]($chat.Top * $k), 0, 0, $bmp.Size); $bmp.Save("$env:TEMP\pet_demo_chat.png"); $g.Dispose(); $bmp.Dispose()
 }
 function Step-Demo([int]$t) {
+  if ($DemoSkin -eq 'battery') {
+    if ($t -eq 1) {
+      foreach ($name in 'Corsair HS70','S98Pro','G304','Bluetooth') {
+        Push-BatteryNote ([PetBatteryInfo]@{ Id = 'demo'; Name = $name; Percent = 10 })
+      }
+      Push-Note 'Reminder' 'Timer'
+    }
+    if ($t -in 10,20,30,40,50) {
+      $expected = $t -lt 50 ? 'Visible' : 'Collapsed'
+      if ($BoardDevice.Visibility -ne $expected -or $BoardDot.Visibility -eq $expected) { throw 'Incorrect notification icon' }
+      Save-Snap "battery$t" 192
+      $script:notes.RemoveAt(0); Update-Board
+      if ($t -eq 50) { $w.Close() }
+    }
+    return
+  }
   if ($DemoSkin -in 'neon', 'mini') {   # 5 màu theo thời gian còn lại
     if ($t % 10 -ne 0 -or $t -gt 60) { return }
     if ($t -gt 10) { Save-Snap "$DemoSkin$($t / 10 - 1)" }
     if ($t -eq 60) { $w.Close(); return }
     $left = @(39, 28, 20, 9, 4)[$t / 10 - 1]; $script:rem.Clear()
     [void]$script:rem.Add([pscustomobject]@{ At = (Get-Date).AddMinutes($left); Msg = 'Render V2 and export the final TVC master'; Kind = 'timer'; Start = (Get-Date).AddMinutes($left - 40) }); Update-Board
-    if ($DemoSkin -eq 'mini') { Set-Skin @('tofu', 'ghost', 'axo', 'tofu', 'axo')[$t / 10 - 1]; $script:minKey = $script:boardKey; Update-Board; if ($t -eq 50) { Talk 'Have a sip of water to cool down.' } }
+    if ($DemoSkin -eq 'mini') { Set-Skin @('axo', 'ghost', 'axo', 'wukong', 'axo')[$t / 10 - 1]; $script:minKey = $script:boardKey; Update-Board; if ($t -eq 50) { Talk 'Have a sip of water to cool down.' } }
     return
   }
   if ($DemoSkin -eq 'edges') {   # suốt lúc bung icon, không điểm ảnh nào được chạm mép cửa sổ (chạm = bị cắt)
@@ -1464,7 +1351,7 @@ function Step-Demo([int]$t) {
   if ($DemoSkin -eq 'mem') {   # RAM: vừa mở, sau khi dùng đủ các bảng và hiệu ứng, sau khi dọn
     function Write-Mem([string]$n) { $q = Get-Process -Id $PID; [Console]::Error.WriteLine(('{0,-12} working set {1,4} MB, private {2,4} MB' -f $n, [int]($q.WorkingSet64 / 1MB), [int]($q.PrivateMemorySize64 / 1MB))) }
     switch ($t) {
-      2 { Set-Skin 'tofu'; Set-PetSize 1.5; $script:trimAt = 0 }
+      2 { Set-Skin 'axo'; Set-PetSize 1.5; $script:trimAt = 0 }
       40 { Write-Mem 'idle'; $script:bt = [PetBattery]::ReadAsync() }
       90 { Show-Options } 105 { Close-Options } 115 { Toggle-Launcher } 140 { Close-Launcher }
       155 { Move-Pet 300 300 -Run -How 'slide' } 175 { Move-Pet 900 300 -Run -How 'portal' }

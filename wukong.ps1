@@ -1,4 +1,4 @@
-# Hình bé 4: Wukong (hậu tố bộ phận W). pet.ps1 chèn chuỗi này vào khung vẽ chung trước khi dựng cửa sổ.
+# Hình bé 3: Wukong (hậu tố bộ phận W). pet.ps1 chèn chuỗi này vào khung vẽ chung trước khi dựng cửa sổ.
 # Lớp từ sau ra trước: mây nhỏ, sao → gậy → áo choàng → đuôi → cân đẩu vân → thân, chân → tai, đầu, mặt → khăn → tay
 $rc = 'StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"'
 $wkFoot = 'M 0,6 Q 1,0 5,3 Q 8,-2 11,2 Q 15,-2 17,4 Q 21,3 20,9 C 21,17 17,22 10,22 C 3,22 -1,15 0,6 Z'
@@ -21,7 +21,7 @@ $wkStaff = @"
             <Path Data="M -6,81.6 Q -3.4,76.6 -1,80 T 4.6,78.4 M 115.6,81.6 Q 118.2,76.6 120.6,80 T 126.2,78.4" Stroke="#A06C14" StrokeThickness="0.9" $rc/>
 "@   # dùng 2 lần: sau lưng và khi múa trên tay
 $wukongXaml = @"
-      <!-- ===== Bé 4: Wukong ===== -->
+      <!-- ===== Bé 3: Wukong ===== -->
       <Canvas x:Name="SkinWukong" Visibility="Collapsed">
         <Canvas><Canvas.RenderTransform><ScaleTransform x:Name="FlameW"/></Canvas.RenderTransform></Canvas>
         <Canvas x:Name="StarsW1"><Path Canvas.Left="4" Canvas.Top="22" Data="$wkStar" Fill="#FFE9A8"/><Path Canvas.Left="124" Canvas.Top="56" Data="$wkStar" Fill="#FFE9A8" Opacity="0.8"/></Canvas>

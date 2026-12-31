@@ -2,16 +2,14 @@
 # Tr 'English' → chữ theo ngôn ngữ đang chọn; không có trong bảng (tên task, câu trả lời của Claude…) thì giữ nguyên.
 $viText = @{
   # tên bé
-  'Flame Tofu' = 'Đậu Hũ Lửa'; 'Grumpy Ghost' = 'Ma Cọc Cằn'; 'Bubbly Axolotl' = 'Axolotl Bong Bóng'; 'Wukong' = 'Ngộ Không'
-  'Flame Tofu reporting! Click me for shortcuts, right-click for options.' = 'Đậu Hũ Lửa có mặt! Bấm mình mở shortcut, chuột phải mở tùy chọn.'
+  'Grumpy Ghost' = 'Ma Cọc Cằn'; 'Bubbly Axolotl' = 'Axolotl Bong Bóng'; 'Wukong' = 'Ngộ Không'
   'Hmph, Grumpy Ghost here. Click for shortcuts, right-click for options.' = 'Hừm, Ma Cọc Cằn đây. Bấm mở shortcut, chuột phải mở tùy chọn.'
   'Blub! Bubbly Axolotl here. Click me for shortcuts, right-click for options.' = 'Blub! Axolotl đây. Bấm mình mở shortcut, chuột phải mở tùy chọn.'
   'The Monkey King has arrived! Click me for shortcuts, right-click for options.' = 'Lão Tôn tới đây! Bấm mở shortcut, chuột phải mở tùy chọn.'
   # lời nói lúc rảnh
-  'Hot tofu coming through. Back to work!' = 'Đậu hũ đang nóng hổi, làm tiếp nào!'; 'Remember to Ctrl+S your project!' = 'Nhớ Ctrl+S project nhé!'
+  'Remember to Ctrl+S your project!' = 'Nhớ Ctrl+S project nhé!'
   'Have a sip of water to cool down.' = 'Uống ngụm nước cho hạ hỏa đi.'; 'Rest your eyes for 20 seconds. Look far away.' = 'Nghỉ mắt 20 giây, nhìn ra xa chút.'
   'Is the render done yet?' = 'Render xong chưa đó?'; 'Fire it up! Almost there!' = 'Cháy lên! Sắp xong rồi!'; 'Sit up straight!' = 'Thẳng lưng lên nào.'
-  'I''m tofu, but I''m not soft!' = 'Mình là đậu hũ, nhưng không mềm yếu đâu nha!'
   'Hmph. Stop staring and get to work.' = 'Hứ. Làm việc đi chứ nhìn gì.'; 'Forgot to Ctrl+S again? Hmm.' = 'Lại quên Ctrl+S à? Hừm.'
   'Drink some water. Not that I care.' = 'Uống nước đi. Không phải vì tôi lo đâu.'; 'Rest your eyes for 20 seconds. That''s an order.' = 'Nghỉ mắt 20 giây. Đây là mệnh lệnh.'
   'This render is so slow... annoying.' = 'Render chậm thế... bực ghê.'; 'I''m not angry. Just a little annoyed.' = 'Tôi không giận. Chỉ hơi bực thôi.'

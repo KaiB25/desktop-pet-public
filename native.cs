@@ -171,6 +171,18 @@ public static class PetBattery {
     if (r == null || r[4] == 0) return;   // 0 = tai nghe đang tắt
     int pct = r[2] & 0x7F; if (pct > 0) found.Add(new PetBatteryInfo { Id = "corsair|" + name, Name = name, Percent = Math.Min(100, pct), Charging = r[4] == 4 || r[4] == 5 });
   }
+  // S98Pro 2.4 GHz: SONiX battery status, report ID 0, byte-sum checksum.
+  // https://github.com/donglover69/sonix-keyboard-studio
+  static void S98Pro(FileStream s, Caps c, List<PetBatteryInfo> found) {
+    var query = new byte[33];
+    query[1] = 0x20; query[2] = 1; query[32] = 0x21;
+    var reply = Ask(s, query, c.OutLen, c.InLen, b =>
+      b[0] == 0 && b[1] == 0x20 && b[2] == 1 && b[3] == 0 && b[4] <= 100 &&
+      (b.Take(32).Sum(x => (int)x) & 255) == b[32]);
+    if (reply != null) found.Add(new PetBatteryInfo {
+      Id = "sonix|S98Pro", Name = "S98Pro", Percent = reply[4]
+    });
+  }
   static void Bluetooth(List<PetBatteryInfo> found) {
     var batt = new Key("104EA319-6EE2-4701-BD47-8DDBF425BBE5", 2); var cont = new Key("8C7ED206-3F8A-4827-B3AB-AE9E1FAEFC6C", 2); var conn = new Key("83DA6326-97A6-4088-9453-A1923F573B29", 15); var label = new Key("A45C254E-DF1C-4EFD-8020-67D146A850E0", 14);
     var off = new HashSet<string>(); var hits = new List<PetBatteryInfo>();
@@ -193,16 +205,28 @@ public static class PetBattery {
       var buf = new char[len]; CM_Get_Device_Interface_ListW(ref g, null, buf, len, 0);
       foreach (var path in new string(buf).Split(new[] { '\0' }, StringSplitOptions.RemoveEmptyEntries)) {
         bool logi = path.IndexOf("vid_046d", StringComparison.OrdinalIgnoreCase) >= 0, cors = path.IndexOf("vid_1b1c", StringComparison.OrdinalIgnoreCase) >= 0;
-        if (!logi && !cors) continue;
+        bool s98 = path.IndexOf("vid_05ac&pid_024f&mi_03", StringComparison.OrdinalIgnoreCase) >= 0;
+        if (!logi && !cors && !s98) continue;
         try {
           using (var h = CreateFile(path, 0xC0000000, 3, IntPtr.Zero, 3, 0x40000000, IntPtr.Zero)) {
             if (h.IsInvalid) continue;
             IntPtr pre; Caps c; if (!HidD_GetPreparsedData(h, out pre)) continue; HidP_GetCaps(pre, out c); HidD_FreePreparsedData(pre);
             bool pp = logi && c.UsagePage >= 0xFF00 && c.InLen == 20 && c.OutLen == 20, voidFam = cors && c.UsagePage == 0xFFC5 && c.OutLen > 1;
-            if (!pp && !voidFam) continue;
+            // Several unrelated keyboards share this VID/PID. Match both the product and battery interface.
+            var sb = new StringBuilder(128);
+            if (s98) {
+              if (c.UsagePage != 0xFF60 || c.Usage != 0x61 || c.InLen != 33 || c.OutLen != 33) continue;
+              if (!HidD_GetProductString(h, sb, 256) || !sb.ToString().Trim().Equals("S98Pro Dongle", StringComparison.OrdinalIgnoreCase)) continue;
+            } else if (!pp && !voidFam) continue;
             using (var s = new FileStream(h, FileAccess.ReadWrite, 0, true)) {
               if (pp) Logitech(s, c, path, found);
-              else { var sb = new StringBuilder(128); HidD_GetProductString(h, sb, 256); Corsair(s, c, sb.Length == 0 ? "Corsair" : sb.ToString().Trim(), found); }
+              else if (s98) S98Pro(s, c, found);
+              else {
+                HidD_GetProductString(h, sb, 256);
+                string name = sb.ToString().Trim();
+                if (path.IndexOf("vid_1b1c&pid_0a38", StringComparison.OrdinalIgnoreCase) >= 0) name = "Corsair HS70";
+                Corsair(s, c, name.Length == 0 ? "Corsair" : name, found);
+              }
             }
           }
         } catch (Exception e) { LastError = e.Message; }   // một thiết bị lỗi không được chặn các thiết bị còn lại

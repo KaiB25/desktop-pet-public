@@ -92,6 +92,11 @@ Check (ConvertFrom-Command 'summarize the DQM script for me' $now) $null 'en not
 $told = 0; $warned = foreach ($p in 40, 20, 19, 15, 10, 9, 5, 22, 18, 90, 20) { $r = Test-LowBattery $p $false $told; $told = $r.Last; if ($r.Warn) { $p } }
 Check ($warned -join ',') '20,10,20' 'các mức nhắc pin'
 Check (Test-LowBattery 5 $true 0).Warn $false 'đang sạc thì không nhắc'
+. "$PSScriptRoot\battery.ps1"
+$icons = foreach ($name in 'Corsair HS70','S98Pro','G304 Lightspeed Wireless Gaming Mouse','Bluetooth') {
+  Get-BatteryIcon ([pscustomobject]@{ Id = 'test'; Name = $name })
+}
+Check @($icons | Sort-Object -Unique).Count 4 'battery notification icons'
 'OK pin'
 
 # tiếng báo: âm lượng chỉnh đúng mức đỉnh, file vẫn là .wav hợp lệ và phát được

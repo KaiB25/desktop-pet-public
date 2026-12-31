@@ -1,12 +1,12 @@
 # Desktop Pet
 
-Desktop Pet is a floating companion for Windows 11, built with PowerShell and WPF. All four built-in characters are drawn in code using vector graphics.
+Desktop Pet is a floating companion for Windows 11, built with PowerShell and WPF. All three built-in characters are drawn in code using vector graphics.
 
 ![Bubbly Axolotl showing several expressions](docs/preview_axolotl.png)
 
 ## Features
 
-- **Four pets.** Choose Flame Tofu, Grumpy Ghost, Bubbly Axolotl, or Wukong. Each has its own expressions, idle animations, and way of speaking.
+- **Three pets.** Choose Grumpy Ghost, Bubbly Axolotl, or Wukong. Each has its own expressions, idle animations, and way of speaking.
 - **Shortcut launcher.** Click your pet to fan out your app icons. Click `+` to add a shortcut or right-click an icon to remove it.
 - **Magnifier.** Pin an area of the screen and move your pet to another monitor to keep an eye on it while you work. Use the mouse wheel to zoom.
 - **Window dodging.** When the active window covers your pet, it moves to a nearby open spot. It randomly chooses to run, teleport, dash with a trail of light and sparks, or jump through a fiery portal. If the window fills the screen, your pet moves to another monitor when available. Right-click to turn this feature on or off.
@@ -14,7 +14,7 @@ Desktop Pet is a floating companion for Windows 11, built with PowerShell and WP
 - **Options panel.** Right-click to choose a pet, adjust its size, or switch between English and Vietnamese. Drag an empty area of the panel to move it.
 - **Customizable button.** The round button beneath your pet shows the VS Code logo and opens your latest Claude chat by default. In the options panel, you can assign it to chat, shortcuts, the magnifier, reminders, a timer, or File Explorer. Use the rightmost **+** button to choose another app or file without changing your shortcuts.
 - **Reminders, timers, and calendars.** Connect Google Calendar through an iCal link. Recurring calendar events are supported. Use the arrows on the side of the panel to switch between active timers. Events that start at the same time share a single notification.
-- **Low battery alerts.** Get alerts at 20% and 10% for Logitech wireless mice and keyboards, Corsair VOID/HS70 headsets, and Bluetooth devices whose battery levels Windows reports. Check battery levels in the options panel.
+- **Low battery alerts.** Get alerts at 20% and 10% for Logitech wireless mice and keyboards, Corsair VOID/HS70 headsets, S98Pro keyboards via the 2.4 GHz receiver, and Bluetooth devices whose battery levels Windows reports. The first check runs after 15 seconds, then every 30 minutes. The options panel shows the latest readings. Alerts include a device icon. The S98Pro reports battery level only, without charging status.
 - **Alert sounds.** A timer rings until you click **OK** or 30 seconds pass. Reminders and calendar alerts sound once and repeat once after a minute if you haven't clicked **OK**. Adjust the volume or mute alerts in the options panel.
 - **Chat and voice input.** Ask Claude questions in read-only mode or use quick commands such as `timer 25 min render` and `remind me at 3pm call client`.
 
@@ -78,13 +78,13 @@ Desktop Pet requires **Windows 11** and **PowerShell 7**. The Windows PowerShell
 
 ### Preview the interface
 
-Run `pwsh -STA -File pet.ps1 -Demo -DemoSkin axo` to preview Bubbly Axolotl. Replace `axo` with `tofu`, `ghost`, or `wukong` to preview another pet.
+Run `pwsh -STA -File pet.ps1 -Demo -DemoSkin axo` to preview Bubbly Axolotl. Replace `axo` with `ghost` or `wukong` to preview another pet.
 
 Other demo modes include `options`, `neon`, `mini`, `launch`, `lens`, `clicks`, `edges`, and `place`. Screenshots are saved to `%TEMP%\pet_demo_*.png`.
 
 ## Optional character packs
 
-Place the `private-pack` folder next to `pet.ps1` and run `pwsh -STA -File pet.ps1 -PrivatePack`. Character packs contain PowerShell code, so only use packs you have reviewed. The default launcher loads only the four built-in pets.
+Place the `private-pack` folder next to `pet.ps1` and run `pwsh -STA -File pet.ps1 -PrivatePack`. Character packs contain PowerShell code, so only use packs you have reviewed. The default launcher loads only the three built-in pets.
 
 ## Personal data
 
