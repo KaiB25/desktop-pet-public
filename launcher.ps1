@@ -105,23 +105,27 @@ function Toggle-Launcher {
 
 # ---------- thêm shortcut: chọn từ mọi ứng dụng đã cài (có ô tìm) hoặc duyệt file ----------
 function Add-Shortcut {
-  $d = New-Dlg 'Add a shortcut'
-  Add-Text $d.Panel 'Search installed apps, then double-click one (or press Add).'
+  $app = Select-DesktopApp
+  if ($app) { Save-Shortcut $app }
+}
+function Select-DesktopApp([switch]$ForChip) {
+  $d = New-Dlg ($ForChip ? 'Choose an app' : 'Add a shortcut')
+  Add-Text $d.Panel ($ForChip ? 'Search installed apps or browse for a file.' : 'Search installed apps, then double-click one (or press Add).')
   $q = [Windows.Controls.TextBox]@{ Margin = '0,0,0,8' }; $lb = [Windows.Controls.ListBox]@{ Height = 260 }
   [void]$d.Panel.Children.Add($q); [void]$d.Panel.Children.Add($lb); $q.Tag = $lb
   $fill = { param($list, $text) $list.Items.Clear(); foreach ($a in (Get-InstalledApps | Where-Object { -not $text -or $_.name.IndexOf($text, [StringComparison]::OrdinalIgnoreCase) -ge 0 })) { [void]$list.Items.Add([Windows.Controls.ListBoxItem]@{ Content = $a.name; Tag = $a }) } }
   $q.Resources['fill'] = $fill; & $fill $lb ''
   $q.Add_TextChanged({ & $this.Resources['fill'] $this.Tag $this.Text })
-  $lb.Add_MouseDoubleClick({ if ($this.SelectedItem) { Save-Shortcut $this.SelectedItem.Tag; [Windows.Window]::GetWindow($this).Close() } })
+  $lb.Add_MouseDoubleClick({ if ($this.SelectedItem) { $win = [Windows.Window]::GetWindow($this); $win.Tag = $this.SelectedItem.Tag; $win.DialogResult = $true } })
   $row = Add-Row $d.Panel
   [void](Add-Btn $row 'Browse file…' {
     $o = [Microsoft.Win32.OpenFileDialog]@{ Title = (Tr 'Choose a program or file'); Filter = '*.*|*.*'; DereferenceLinks = $true }
-    if ($o.ShowDialog([Windows.Window]::GetWindow($this))) { Save-Shortcut ([pscustomobject]@{ name = [IO.Path]::GetFileNameWithoutExtension($o.FileName); id = $o.FileName }); [Windows.Window]::GetWindow($this).Close() }
+    if ($o.ShowDialog([Windows.Window]::GetWindow($this))) { $win = [Windows.Window]::GetWindow($this); $win.Tag = [pscustomobject]@{ name = [IO.Path]::GetFileNameWithoutExtension($o.FileName); id = $o.FileName }; $win.DialogResult = $true }
   })
   (Add-Btn $row 'Cancel' { [Windows.Window]::GetWindow($this).Close() }).IsCancel = $true
-  [void](Add-Btn $row 'Add' { if ($this.Tag.SelectedItem) { Save-Shortcut $this.Tag.SelectedItem.Tag; [Windows.Window]::GetWindow($this).Close() } } $lb -Primary)
+  [void](Add-Btn $row ($ForChip ? 'Select' : 'Add') { if ($this.Tag.SelectedItem) { $win = [Windows.Window]::GetWindow($this); $win.Tag = $this.Tag.SelectedItem.Tag; $win.DialogResult = $true } } $lb -Primary)
   $d.Win.Tag = $q; $d.Win.Add_Loaded({ [void][Windows.Input.Keyboard]::Focus($this.Tag) })
-  [void]$d.Win.ShowDialog()
+  if ($d.Win.ShowDialog()) { return $d.Win.Tag }
 }
 function Save-Shortcut($app) {
   if ($cfg.apps | Where-Object id -eq $app.id) { Talk ((Tr '{0} is already there.') -f $app.name); return }

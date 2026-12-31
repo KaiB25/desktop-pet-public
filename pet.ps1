@@ -552,15 +552,15 @@ $petXaml = @'
           </Border>
           <Border x:Name="ChipIcon"/>
         </Grid>
-        <Border Height="26" CornerRadius="13" Padding="11,0" BorderThickness="1" Background="{StaticResource SolidGlass}" BorderBrush="{StaticResource NeonEdge}">
-          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-            <TextBlock x:Name="ClockTime" Foreground="#F2D896" FontSize="12.5" FontWeight="SemiBold"/>
-            <Grid Width="20" Height="20" Margin="8,0,0,0">
+        <Border Height="26" CornerRadius="13" Padding="7,0" BorderThickness="1" Background="{StaticResource SolidGlass}" BorderBrush="{StaticResource NeonEdge}">
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock x:Name="ClockTime" Foreground="#F2D896" FontSize="12.5" VerticalAlignment="Center" FontWeight="SemiBold"/>
+            <Grid Width="20" Height="20" Margin="5,0,0,0" VerticalAlignment="Center">
               <Ellipse Stroke="#DCB862" StrokeThickness="1.2" Fill="#2EDCB862"/>
               <TextBlock x:Name="DateNum" Foreground="#F2D896" FontSize="10.5" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Grid>
-            <Rectangle Width="1" Height="12" Fill="#66DCB862" Margin="6,0,0,0" VerticalAlignment="Center"/>
-            <TextBlock x:Name="ClockDate" Foreground="#C9C4B4" FontSize="11" FontWeight="SemiBold" Margin="6,0,0,0" VerticalAlignment="Center"/>
+            <Rectangle Width="1" Height="10" Fill="#66DCB862" Margin="3,0,0,0" VerticalAlignment="Center"/>
+            <TextBlock x:Name="ClockDate" Foreground="#C9C4B4" FontSize="7.7" FontWeight="SemiBold" Margin="3,0,0,0" VerticalAlignment="Center"/>
           </StackPanel>
         </Border>
       </StackPanel>
@@ -1407,18 +1407,37 @@ function Step-Demo([int]$t) {
     if ($script:optWin -eq $null -and $t -gt 6 -and $t -lt 40) { Show-Options }   # người dùng bấm chỗ khác làm bảng tự đóng
     switch ($t) {
       5 { $script:batts = @([PetBatteryInfo]@{ Id = 'a'; Name = 'G304 Lightspeed Wireless Gaming Mouse'; Percent = 90 }, [PetBatteryInfo]@{ Id = 'b'; Name = 'CORSAIR HS70 Wireless Gaming Headset'; Percent = 15 }); $cfg.apps = @([pscustomobject]@{ name = 'File Explorer'; id = 'Microsoft.Windows.Explorer' }, [pscustomobject]@{ name = 'Visual Studio Code'; id = 'Microsoft.VisualStudioCode' }); $w.Left = 900; $w.Top = 500; Show-Options; Test-It ([bool]$script:optWin) 'panel opens' }
-      10 { Save-Panel 'opt-en'; $b = Find-In $script:optWin { $args[0].Tag -is [string] -and $args[0].Tag -eq 'wukong' }; Send-Up $b; Test-It ($script:skin -eq 'wukong') 'picking a pet picture switches pet' }
+      10 { Save-Snap 'clock-en' 288; Save-Panel 'opt-en'; $b = Find-In $script:optWin { $args[0].Tag -is [string] -and $args[0].Tag -eq 'wukong' }; Send-Up $b; Test-It ($script:skin -eq 'wukong') 'picking a pet picture switches pet' }
       15 { $sl = Find-In $script:optWin { $args[0] -is [Windows.Controls.Slider] -and $args[0].Maximum -gt 1 }; $edge = $w.Left + $w.Width; $sl.Value = 0.8; Test-It ($cfg.petScale -eq 0.8 -and [Math]::Abs($w.Width - $baseW * 0.8) -lt 1 -and [Math]::Abs($w.Left + $w.Width - $edge) -lt 1) 'slider resizes, bottom-right corner stays' }
       20 { $b = Find-In $script:optWin { $args[0].Tag -is [string] -and $args[0].Tag -eq 'dodge' }; Send-Up $b; Test-It (-not $cfg.dodge) 'switch turns dodge off' }
       25 { $b = Find-In $script:optWin { $args[0].Tag -is [string] -and $args[0].Tag -eq 'vi' }; Send-Up $b; Talk 'Sit up straight!'; Test-It ($Say.Text -eq 'Thẳng lưng lên nào.' -and $BtnSnooze.Content -eq "Báo lại 5'" -and $ClockDate.Text -match '^(T\d|CN)$') "Vietnamese everywhere: '$($Say.Text)', $($ClockDate.Text)" }
-      32 { Save-Panel 'opt-vi'; $b = @(Find-In $script:optWin { $args[0] -is [Windows.Controls.TextBlock] -and $args[0].Text -eq 'Hẹn giờ' }); Test-It ($b.Count -eq 1) 'tiles are translated' }
+      32 { Save-Snap 'clock-vi' 288; Save-Panel 'opt-vi'; $b = @(Find-In $script:optWin { $args[0] -is [Windows.Controls.TextBlock] -and $args[0].Text -eq 'Hẹn giờ' }); Test-It ($b.Count -eq 1) 'tiles are translated' }
       34 { $grip = Find-In $script:optWin { $args[0].Cursor -eq [Windows.Input.Cursors]::SizeAll }; $no = @(Find-In $script:optWin { $args[0].Tag -is [string] -and $args[0].Tag -in 'wukong', 'close', 'timer', 'dodge', 'vi' }) + @(Find-In $script:optWin { $args[0] -is [Windows.Controls.Slider] })
            Test-It ($grip -and (Test-DragSpot $grip) -and $no.Count -eq 7 -and -not @($no | Where-Object { Test-DragSpot $_ }).Count) 'panel drags from empty space, not from buttons or slider' }
       35 { $sl = Find-In $script:optWin { $args[0] -is [Windows.Controls.Slider] -and $args[0].Maximum -eq 1 }; $sl.Value = 0.35; Send-Up (Find-In $script:optWin { $args[0].Tag -is [string] -and $args[0].Tag -eq 'mute' }); $script:lastSound = ''; Play-Sound 'bell'; $quiet = $cfg.mute -and -not $script:lastSound
            Send-Up (Find-In $script:optWin { $args[0].Tag -is [string] -and $args[0].Tag -eq 'mute' }); Test-It ($quiet -and -not $cfg.mute -and $cfg.volume -eq 0.35 -and $script:lastSound -eq 'bell') 'volume slider, mute silences, unmuting plays a sample' }
-      36 { $was = $ChipIcon.Child -is [Windows.Controls.Image]; Send-Up (Find-In $script:optWin { $args[0].Tag -is [string] -and $args[0].Tag -eq 'timer' }); Test-It ($was -and $cfg.chip -eq 'timer' -and $Chip.ToolTip -eq 'Hẹn giờ' -and $ChipIcon.Child -is [Windows.Controls.TextBlock]) 'round button: VS Code logo by default, switches to timer'
+      36 { $picker = Find-In $script:optWin { $args[0].Tag -is [string] -and $args[0].Tag -eq 'chooseApp' }
+           $buttons = $picker.Parent.Children
+           Test-It ($buttons.Count -eq 8 -and $buttons[5].Tag.id -eq 'Microsoft.Windows.Explorer' -and $buttons[6].Tag -eq 'vscode' -and $buttons[7] -eq $picker) 'one row with Explorer, VS Code and app picker at the end'
+           $was = $ChipIcon.Child -is [Windows.Controls.Image]; Send-Up (Find-In $script:optWin { $args[0].Tag -is [string] -and $args[0].Tag -eq 'timer' }); Test-It ($was -and $cfg.chip -eq 'timer' -and $Chip.ToolTip -eq 'Hẹn giờ' -and $ChipIcon.Child -is [Windows.Controls.TextBlock]) 'round button: VS Code logo by default, switches to timer'
            Send-Up (Find-In $script:optWin { $args[0].Tag -is [pscustomobject] -and $args[0].Tag.id -eq 'Microsoft.Windows.Explorer' }); Test-It ($Chip.ToolTip -eq 'File Explorer' -and $ChipIcon.Child -is [Windows.Controls.Image]) 'round button: can be an app' }
-      42 { Send-Up (Find-In $script:optWin { $args[0].Tag -is [string] -and $args[0].Tag -eq 'close' }); Test-It (-not $script:optWin) 'close button closes the panel'; $d = Get-Content $dataFile -Raw | ConvertFrom-Json; Test-It ($d.lang -eq 'vi' -and $d.petSkin -eq 'wukong' -and $d.petScale -eq 0.8 -and -not $d.dodge -and $d.chip.id -eq 'Microsoft.Windows.Explorer' -and $d.volume -eq 0.35 -and $d.mute -eq $false) 'choices are saved'; $w.Close() }
+      42 { Send-Up (Find-In $script:optWin { $args[0].Tag -is [string] -and $args[0].Tag -eq 'close' }); Test-It (-not $script:optWin) 'close button closes the panel'; $d = Get-Content $dataFile -Raw | ConvertFrom-Json; Test-It ($d.lang -eq 'vi' -and $d.petSkin -eq 'wukong' -and $d.petScale -eq 0.8 -and -not $d.dodge -and $d.chip.id -eq 'Microsoft.Windows.Explorer' -and $d.volume -eq 0.35 -and $d.mute -eq $false) 'choices are saved'
+           Show-Options
+           $script:appList = @([pscustomobject]@{ name = 'Test App'; id = 'demo.app' })
+           $script:probe = [Windows.Threading.DispatcherTimer]::new()
+           $script:probe.Interval = [TimeSpan]::FromMilliseconds(300)
+           $script:probe.Add_Tick({
+             $script:probe.Stop()
+             $dlg = [Windows.PresentationSource]::CurrentSources | ForEach-Object RootVisual | Where-Object { $_ -is [Windows.Window] -and $_.Title -eq (Tr 'Choose an app') }
+             $dlg.Tag.Tag.SelectedIndex = 0
+             $btn = Find-In $dlg { $args[0] -is [Windows.Controls.Button] -and $args[0].Content -eq (Tr 'Select') }
+             if ($btn) { $btn.RaiseEvent([Windows.RoutedEventArgs]::new([Windows.Controls.Primitives.ButtonBase]::ClickEvent)) } else { $dlg.Close() }
+           })
+           $script:probe.Start()
+           Send-Up (Find-In $script:optWin { $args[0].Tag -is [string] -and $args[0].Tag -eq 'chooseApp' })
+           $saved = Get-Content $dataFile -Raw | ConvertFrom-Json
+           Test-It ($saved.chip.id -eq 'demo.app' -and $Chip.ToolTip -eq 'Test App' -and $saved.apps.Count -eq 2 -and 'demo.app' -notin $saved.apps.id) 'custom app saved independently of launcher'
+           $w.Close() }
     }
     return
   }

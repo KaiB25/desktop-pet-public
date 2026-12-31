@@ -47,6 +47,8 @@ $viText = @{
   'New conversation' = 'Cuộc trò chuyện mới'; 'Hide' = 'Ẩn'; 'Speak a command' = 'Nói lệnh'; 'Send (Enter)' = 'Gửi (Enter)'; 'Open the latest Claude chat in VS Code' = 'Mở phiên chat Claude gần nhất trong VS Code'
   'Cancel timer' = 'Huỷ hẹn giờ'; 'Minimize' = 'Thu nhỏ'
   # kho shortcut
+  'Choose an app' = 'Chọn ứng dụng'; 'Select' = 'Chọn'
+  'Search installed apps or browse for a file.' = 'Tìm ứng dụng đã cài hoặc duyệt tệp.'
   'Magnifier' = 'Kính lúp'; 'Add a shortcut…' = 'Thêm shortcut…'; 'Add a shortcut' = 'Thêm shortcut'; 'Opening {0}!' = 'Đang mở {0}!'; 'Couldn''t open {0}.' = 'Không mở được {0}.'
   'Remove {0}' = 'Bỏ {0}'; 'Removed {0}.' = 'Đã bỏ {0}.'; 'Search installed apps, then double-click one (or press Add).' = 'Gõ để tìm app đã cài, rồi bấm đúp (hoặc bấm Thêm).'
   'Browse file…' = 'Chọn file…'; 'Cancel' = 'Huỷ'; 'Add' = 'Thêm'; 'OK' = 'OK'; '{0} is already there.' = '{0} đã có rồi.'; 'Added {0}!' = 'Đã thêm {0}!'

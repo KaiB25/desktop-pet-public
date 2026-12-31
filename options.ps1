@@ -67,14 +67,14 @@ function New-Switch([bool]$on) {
   [void]$g.Children.Add([Windows.Shapes.Ellipse]@{ Width = 14; Height = 14; Fill = 'White'; HorizontalAlignment = ($on ? 'Right' : 'Left'); Margin = '2,0' }); $g
 }
 
-# ---------- nút tròn dưới chân bé: $cfg.chip = một việc dưới đây, hoặc { name; id } của app trong kho shortcut ----------
+# ---------- nút tròn dưới chân bé: $cfg.chip = một việc dưới đây, hoặc { name; id } của app tùy chọn ----------
 $chipActs = [ordered]@{
-  vscode = @{ Name = 'Open the latest Claude chat in VS Code'; App = 'Microsoft.VisualStudioCode'; Glyph = 0xE943; Run = { Open-LastChat } }
   chat = @{ Name = 'Chat'; Glyph = 0xE8F2; Run = { Toggle-Chat } }
   shortcuts = @{ Name = 'Shortcuts'; Glyph = 0xE71D; Run = { Toggle-Launcher } }
   lens = @{ Name = 'Magnifier'; Glyph = 0xE8A3; Run = { Start-Magnifier } }
   reminder = @{ Name = 'Reminder'; Glyph = 0xEA8F; Run = { New-Reminder } }
   timer = @{ Name = 'Timer'; Glyph = 0xE916; Run = { New-Timer } }
+  vscode = @{ Name = 'Open the latest Claude chat in VS Code'; App = 'Microsoft.VisualStudioCode'; Glyph = 0xE943; Run = { Open-LastChat } }
 }
 $script:chipIcons = @{}
 function Get-ChipName($c) { $c -is [string] ? (Tr $chipActs[$c].Name) : $c.name }
@@ -154,16 +154,34 @@ function Update-Options {
   $sl = [Windows.Controls.Slider]@{ Minimum = 0.5; Maximum = 1.5; TickFrequency = 0.05; IsSnapToTickEnabled = $true; LargeChange = 0.25; SmallChange = 0.05; Value = $cfg.petScale; Tag = $pct }
   $sl.Add_ValueChanged({ Set-PetSize ([Math]::Round($this.Value, 2)); $this.Tag.Text = '{0:P0}' -f $cfg.petScale }); [void]$d.Children.Add($sl); [void]$sp.Children.Add($d)
   Add-Line $sp
-  # việc của nút tròn dưới chân: có sẵn + app trong kho shortcut (app VS Code chỉ mở chương trình, ô đầu mở đúng phiên chat)
   $lab = New-Label (Tr 'Button under the pet') 12 '#C9C4B4'; $lab.Margin = '8,0,0,6'; [void]$sp.Children.Add($lab)
-  $wrap = [Windows.Controls.WrapPanel]@{ Margin = '4,0' }; $now = $cfg.chip -is [string] ? $cfg.chip : $cfg.chip.id
-  $list = @($chipActs.Keys) + @($cfg.apps | Where-Object { $_ }); if ($cfg.chip -isnot [string] -and $cfg.chip.id -notin $cfg.apps.id) { $list += $cfg.chip }
-  foreach ($c in $list) {
-    $me = $now -eq ($c -is [string] ? $c : $c.id)
-    $b = [Windows.Controls.Border]@{ Width = 30; Height = 30; CornerRadius = '15'; Margin = '1.8,2'; Cursor = 'Hand'; Tag = $c; ToolTip = (Get-ChipName $c); Child = (New-ChipIcon $c 17); BorderThickness = ($me ? 2 : 1); BorderBrush = ($me ? '#F2D896' : '#30FFF4D6'); Background = ($me ? '#33DCB862' : '#14FFFFFF') }
-    $b.Add_MouseLeftButtonUp({ $cfg.chip = $this.Tag; Update-Chip; Update-Options }); [void]$wrap.Children.Add($b)
+  $row = [Windows.Controls.Primitives.UniformGrid]@{ Columns = 8; Margin = '4,0' }
+  $explorer = [pscustomobject]@{ name = 'File Explorer'; id = 'Microsoft.Windows.Explorer' }
+  $custom = $cfg.chip -isnot [string] -and $cfg.chip.id -ne $explorer.id
+  foreach ($c in @('chat', 'shortcuts', 'lens', 'reminder', 'timer', $explorer, 'vscode', 'chooseApp')) {
+    if ($c -eq 'chooseApp') {
+      $me = $custom
+      $tip = Tr 'Choose an app'
+      if ($custom) { $tip += " ($($cfg.chip.name))" }
+      $icon = New-Glyph 0xE710 15 '#50DC96'
+    } else {
+      $me = $c -is [string] ? ($cfg.chip -eq $c) : ($cfg.chip.id -eq $c.id)
+      $tip = Get-ChipName $c
+      $icon = New-ChipIcon $c 17
+    }
+    $b = [Windows.Controls.Border]@{ Width = 30; Height = 30; CornerRadius = '15'; Margin = '0,2'; Cursor = 'Hand'; Tag = $c; ToolTip = $tip; Child = $icon; BorderThickness = ($me ? 2 : 1); BorderBrush = ($me ? '#F2D896' : '#30FFF4D6'); Background = ($me ? '#33DCB862' : '#14FFFFFF') }
+    $b.Add_MouseLeftButtonUp({
+      if ($this.Tag -eq 'chooseApp') {
+        Close-Options
+        $app = Select-DesktopApp -ForChip
+        if ($app) { $cfg.chip = $app; Update-Chip; Save-Data }
+      } else {
+        $cfg.chip = $this.Tag; Update-Chip; Update-Options
+      }
+    })
+    [void]$row.Children.Add($b)
   }
-  [void]$sp.Children.Add($wrap)
+  [void]$sp.Children.Add($row)
   Add-Line $sp
   foreach ($c in @(0xE7C2, 'Dodge my active window', 'dodge'), @(0xE718, 'Always on top', 'onTop'), @(0xE83F, 'Low battery alerts', 'battery')) {
     [void](Add-Line2 $sp $c[0] $c[1] (New-Switch $cfg[$c[2]]) { Set-Toggle $this.Tag (-not $cfg[$this.Tag]); Update-Options } $c[2])
