@@ -1,0 +1,26 @@
+# Cấu hình cá nhân: chứa link lịch bí mật, token Hmm, nhắc nhở. KHÔNG đưa lên GitHub
+data.json
+data*.json
+.env
+*.key
+
+# Tạm / sinh ra khi chạy
+bin/
+__pycache__/
+*.pyc
+*.log
+*.tmp
+*.bak
+*.wav
+
+# Windows, trình soạn thảo
+Thumbs.db
+desktop.ini
+*.lnk
+.vscode/
+.claude/
+
+/private-pack/
+*.zip
+.env.*
+*.pem
