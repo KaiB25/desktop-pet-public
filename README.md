@@ -1,93 +1,99 @@
 # Desktop Pet
 
-Pet nổi trên mọi cửa sổ Windows, viết bằng PowerShell + WPF. Bốn nhân vật được vẽ bằng vector trong mã nguồn.
+Desktop Pet is a floating companion for Windows 11, built with PowerShell and WPF. All four built-in characters are drawn in code using vector graphics.
 
-![Axolotl](docs/preview_axolotl.png)
+![Bubbly Axolotl showing several expressions](docs/preview_axolotl.png)
 
-## Có gì
+## Features
 
-- **4 bé** gồm Flame Tofu, Grumpy Ghost, Bubbly Axolotl và Wukong. Mỗi bé có biểu cảm, trò khi rảnh và giọng nói riêng.
-- **Kho shortcut:** bấm vào bé, icon ứng dụng bung ra theo vòng cung. Bấm `+` để thêm, chuột phải vào icon để bỏ.
-- **Kính lúp:** ghim một điểm trên màn hình rồi mang bé sang màn khác để vừa làm việc vừa theo dõi. Lăn chuột để phóng to.
-- **Né cửa sổ đang làm việc:** bị đè lên thì bé tự né tới chỗ trống gần đó, ngẫu nhiên một trong bốn kiểu: chạy, tốc biến, lướt để lại vệt sáng và tia điện, hoặc chui qua cổng lửa; cửa sổ full screen thì sang màn hình khác. Bật tắt trong menu chuột phải.
-- **Luôn trên cùng** hoặc chỉ hiện khi về desktop, chọn trong menu chuột phải.
-- **Bảng tùy chọn** (chuột phải, kéo chỗ trống để dời): chọn bé, thanh trượt kích thước, giao diện tiếng Anh hoặc tiếng Việt.
-- **Nút tròn dưới chân:** mặc định là logo VS Code, mở phiên chat Claude gần nhất. Đổi sang chat, shortcut, kính lúp, nhắc nhở, hẹn giờ hoặc một app trong kho shortcut ở bảng tùy chọn.
-- **Nhắc nhở, hẹn giờ, lịch:** Google Calendar (link iCal, gồm cả sự kiện lặp lại) và Hmm-management. Nhiều việc chạy cùng lúc thì bấm tam giác ở cạnh bảng để chuyển; nhiều sự kiện cùng giờ được gộp vào một thông báo.
-- **Báo pin yếu** (20% và 10%): chuột/bàn phím không dây Logitech, tai nghe Corsair VOID/HS70, thiết bị Bluetooth mà Windows có báo pin. Xem số pin trong bảng tùy chọn.
-- **Tiếng báo:** hết hẹn giờ thì chuông kêu tới khi bấm OK (tối đa 30 giây); nhắc nhở và lịch kêu một lần, sau 1 phút chưa bấm OK thì kêu thêm lần nữa. Chỉnh âm lượng hoặc tắt tiếng trong bảng tùy chọn.
-- **Chat / giọng nói:** hỏi Claude ở chế độ chỉ đọc; lệnh nhanh như `timer 25 min render`, `remind me at 3pm call client`.
+- **Four pets.** Choose Flame Tofu, Grumpy Ghost, Bubbly Axolotl, or Wukong. Each has its own expressions, idle animations, and way of speaking.
+- **Shortcut launcher.** Click your pet to fan out your app icons. Click `+` to add a shortcut or right-click an icon to remove it.
+- **Magnifier.** Pin an area of the screen and move your pet to another monitor to keep an eye on it while you work. Use the mouse wheel to zoom.
+- **Window dodging.** When the active window covers your pet, it moves to a nearby open spot. It randomly chooses to run, teleport, dash with a trail of light and sparks, or jump through a fiery portal. If the window fills the screen, your pet moves to another monitor when available. Right-click to turn this feature on or off.
+- **Visibility.** Right-click to keep your pet on top of other windows or show it only when you return to the desktop.
+- **Options panel.** Right-click to choose a pet, adjust its size, or switch between English and Vietnamese. Drag an empty area of the panel to move it.
+- **Customizable button.** The round button beneath your pet shows the VS Code logo and opens your latest Claude chat by default. In the options panel, you can assign it to chat, shortcuts, the magnifier, reminders, a timer, or an app from the launcher.
+- **Reminders, timers, and calendars.** Connect Google Calendar through an iCal link or use Hmm-management. Recurring calendar events are supported. Use the arrows on the side of the panel to switch between active items. Events that start at the same time share a single notification.
+- **Low battery alerts.** Get alerts at 20% and 10% for Logitech wireless mice and keyboards, Corsair VOID/HS70 headsets, and Bluetooth devices whose battery levels Windows reports. Check battery levels in the options panel.
+- **Alert sounds.** A timer rings until you click **OK** or 30 seconds pass. Reminders and calendar alerts sound once and repeat once after a minute if you haven't clicked **OK**. Adjust the volume or mute alerts in the options panel.
+- **Chat and voice input.** Ask Claude questions in read-only mode or use quick commands such as `timer 25 min render` and `remind me at 3pm call client`.
 
-## Cài đặt
+## Installation
 
-Cần **Windows 11** và **PowerShell 7** (bản có sẵn trong Windows là 5.1, không chạy được).
+Desktop Pet requires **Windows 11** and **PowerShell 7**. The Windows PowerShell 5.1 version included with Windows is unsupported.
 
-1. Cài PowerShell 7: mở Terminal, chạy `winget install Microsoft.PowerShell`.
-2. Tải pet về, chọn một cách:
-   - `git clone https://github.com/KaiB25/desktop-pet-public.git`
-   - Hoặc bấm **Code > Download ZIP** rồi giải nén. Kiểm tra mã nguồn trước khi chạy script tải từ mạng.
-3. Bấm đúp `Mo Pet.vbs`. Bé hiện ở góc dưới bên phải màn hình sau vài giây.
+1. Open Terminal and run `winget install Microsoft.PowerShell` to install PowerShell 7.
+2. Download Desktop Pet using either method below.
+   - Clone the repository with `git clone https://github.com/KaiB25/desktop-pet-public.git`.
+   - Select **Code > Download ZIP** on GitHub and extract the archive. Review downloaded scripts before running them.
+3. Double-click `Mo Pet.vbs`. Your pet should appear in the lower-right corner of the screen after a few seconds.
 
-**Tự mở cùng Windows:** bấm `Win + R`, gõ `shell:startup`, rồi tạo shortcut của `Mo Pet.vbs` trong thư mục vừa mở.
+**Start with Windows.** Press `Win + R`, enter `shell:startup`, and create a shortcut to `Mo Pet.vbs` in the folder that opens.
 
-**Cập nhật:** thoát bé, chạy `git pull` (hoặc chép đè bản mới, giữ lại `data.json`), rồi mở lại.
+**Update.** Quit Desktop Pet and run `git pull` in the project folder. If you downloaded a ZIP, replace the old files with the new ones and keep your existing `data.json`. Then relaunch the app.
 
-**Gỡ:** thoát bé, xóa thư mục và shortcut trong `shell:startup`. Pet không ghi gì vào registry.
+**Uninstall.** Quit Desktop Pet, delete its folder, and remove its shortcut from `shell:startup`. Desktop Pet makes no changes to the Windows registry.
 
-Cài thêm khi cần tính năng tương ứng:
+### Optional dependencies
 
-| Tính năng | Cần cài |
+| Feature | Requirements |
 |---|---|
-| Chat | [Claude Code CLI](https://code.claude.com/docs) (lệnh `claude`), đã đăng nhập |
-| Giọng nói | `ffmpeg`, Python và `pip install faster-whisper`. Card NVIDIA: thêm `pip install nvidia-cublas-cu12 nvidia-cudnn-cu12` để nhận giọng nhanh hơn. Lần đầu dùng sẽ tải model nhận giọng, khá nặng |
+| Chat | Install the [Claude Code CLI](https://code.claude.com/docs) and sign in using the `claude` command. |
+| Voice input | Install `ffmpeg` and Python, then run `pip install faster-whisper`. For faster transcription on NVIDIA GPUs, also run `pip install nvidia-cublas-cu12 nvidia-cudnn-cu12`. The first use downloads a large speech recognition model. |
 
-**Không thấy bé hiện lên?** Mở PowerShell 7 trong thư mục pet, chạy `pwsh -STA -File pet.ps1` để đọc thông báo lỗi. Thiếu thư mục `art/` thì pet không chạy.
+**Pet missing?** Open PowerShell 7 in the project folder and run `pwsh -STA -File pet.ps1` to see any error messages. Make sure the `art/` folder is present.
 
-## Lưu ý sử dụng
+## Usage notes
 
-- **Thao tác:** kéo để di chuyển, bấm để mở shortcut, bấm đúp để mở phiên chat Claude gần nhất trong VS Code, chuột phải để mở tùy chọn và thoát.
-- **Nhắc nhở và hẹn giờ chỉ báo khi pet đang chạy.** Mục bị lỡ lúc pet tắt sẽ báo khi mở lại. Đừng dùng pet làm công cụ nhắc duy nhất cho việc quan trọng.
-- **Quay hoặc chụp màn hình:** khi kính lúp đang mở, bé và kính không xuất hiện trong ảnh chụp và video quay màn hình.
-- **Chat:** câu hỏi được gửi tới Claude qua tài khoản của bạn và tính vào hạn mức sử dụng. Claude có thể đọc tệp, tìm kiếm trên web và yêu cầu ứng dụng tự mở liên kết, tệp hoặc thư mục. Chỉ dùng với nội dung bạn tin cậy.
-- **Giọng nói** được chuyển thành chữ ngay trên máy, sau đó chữ được gửi tới Claude nếu không phải lệnh nhanh.
-- **Báo pin** chỉ đọc số liệu từ thiết bị. Thiết bị không hỗ trợ hoặc đang tắt thì không hiện, số pin có thể lệch vài phần trăm.
-- Pet được cung cấp nguyên trạng, không có bảo hành. Bạn tự chịu trách nhiệm khi sử dụng.
+- **Controls.** Drag your pet to move it. Click to open shortcuts, double-click to open your latest Claude chat in VS Code, or right-click to open options or quit.
+- **Reminders and timers only trigger while Desktop Pet is running.** Missed alerts appear the next time you launch it. Use a backup reminder for important events.
+- **Screen capture.** While the magnifier is open, both the pet and the magnifier are hidden from screenshots and screen recordings.
+- **Chat.** Questions go to Claude through your account and count toward your usage limits. Claude can read files, search the web, and ask Desktop Pet to open links, files, or folders automatically. Only use it with content you trust.
+- **Voice input.** Speech is transcribed locally. Desktop Pet sends the transcript to Claude unless it recognizes a quick command.
+- **Battery readings.** Desktop Pet only reads battery data. Unsupported devices and devices that are turned off won't appear. Readings may vary by a few percentage points.
+- Desktop Pet is provided as is, without warranty. Use it at your own risk.
 
-## File
+## Project files
 
-| File | Việc |
+| File | Purpose |
 |---|---|
-| `pet.ps1` | Cửa sổ, hình vẽ, hoạt hình, bảng hẹn giờ, chat |
-| `launcher.ps1` | Kho shortcut |
-| `magnifier.ps1` | Kính lúp |
-| `place.ps1` | Né cửa sổ, luôn trên cùng |
-| `blink.ps1` | Hiệu ứng tốc biến |
-| `dash.ps1` | Hiệu ứng lướt điện và cổng lửa |
-| `ships.ps1` | Thuyền buồm trên bảng thời gian |
-| `options.ps1` | Bảng tùy chọn |
-| `i18n.ps1` | Bản dịch tiếng Việt |
-| `wukong.ps1` | Hình vẽ Wukong |
-| `heroes.ps1` | Nạp gói nhân vật tùy chọn |
-| `art/galaxy.py` | Tạo nền thiên hà trong cổng lửa (`art/galaxy.png`) |
-| `sound.ps1` | Tiếng báo |
-| `battery.ps1` | Đọc pin thiết bị không dây (chỉ đọc) |
-| `native.cs`, `native.ps1` | Phần C# gọi Windows; tự biên dịch một lần vào `bin/` ở lần chạy đầu |
-| `lib.ps1` | Đọc giờ, lệnh nhanh, lịch (không giao diện) |
-| `stt.py` | Giọng nói thành chữ |
-| `test.ps1` | Kiểm thử: `pwsh -File test.ps1` |
+| `pet.ps1` | Main window, graphics, animations, timer panel, and chat |
+| `launcher.ps1` | Shortcut launcher |
+| `magnifier.ps1` | Screen magnifier |
+| `place.ps1` | Window dodging and always-on-top behavior |
+| `blink.ps1` | Teleport effect |
+| `dash.ps1` | Electric dash and fiery portal effects |
+| `ships.ps1` | Sailboats on the timer panel |
+| `options.ps1` | Options panel |
+| `i18n.ps1` | Vietnamese translations |
+| `wukong.ps1` | Wukong vector artwork |
+| `heroes.ps1` | Optional character pack loader |
+| `art/galaxy.py` | Generates the galaxy background for the fiery portal (`art/galaxy.png`) |
+| `sound.ps1` | Alert sounds |
+| `battery.ps1` | Read-only battery monitoring for wireless devices |
+| `native.cs`, `native.ps1` | C# interface to Windows APIs, compiled automatically into `bin/` on first launch |
+| `lib.ps1` | Time parsing, quick commands, and calendar logic independent of the UI |
+| `stt.py` | Speech-to-text transcription |
+| `test.ps1` | Test suite. Run `pwsh -File test.ps1`. |
 
-Thử giao diện: `pwsh -STA -File pet.ps1 -Demo -DemoSkin axo` (hoặc tên bé khác như `tofu`, `ghost`, `wukong`; hoặc `options`, `neon`, `mini`, `launch`, `lens`, `clicks`, `edges`, `place`). Ảnh lưu ở `%TEMP%\pet_demo_*.png`.
+### Preview the interface
 
-## Tích hợp tùy chọn
+Run `pwsh -STA -File pet.ps1 -Demo -DemoSkin axo` to preview Bubbly Axolotl. Replace `axo` with `tofu`, `ghost`, or `wukong` to preview another pet.
 
-Hmm-management mặc định tắt. Để kết nối, mở tùy chọn và nhập URL HTTPS của máy chủ bạn tin cậy cùng token chỉ đọc cho máy chủ đó. Nhập `off` vào ô token để ngắt kết nối.
+Other demo modes include `options`, `neon`, `mini`, `launch`, `lens`, `clicks`, `edges`, and `place`. Screenshots are saved to `%TEMP%\pet_demo_*.png`.
 
-Nếu có gói nhân vật riêng, đặt thư mục `private-pack` cạnh `pet.ps1` và chạy `pwsh -STA -File pet.ps1 -PrivatePack`. Gói có chứa mã PowerShell nên chỉ dùng gói đã kiểm tra. Cách mở mặc định chỉ tải bốn nhân vật tích hợp.
+## Optional integrations
 
-## Dữ liệu cá nhân
+**Hmm-management** is off by default. To connect, open the options panel and enter the HTTPS URL of a trusted server and a read-only token for that server. Enter `off` in the token field to disconnect.
 
-Cấu hình nằm trong `data.json`, tự tạo khi chạy và **đã được `.gitignore` bỏ qua**. File này chứa nhắc nhở, link lịch bí mật và token (token được mã hóa theo tài khoản Windows, link lịch thì không). Đừng gửi file này cho ai hoặc đưa lên GitHub. Nếu lỡ lộ, hãy đặt lại link iCal trong Google Calendar và tạo token mới.
+**Private character packs.** Place the `private-pack` folder next to `pet.ps1` and run `pwsh -STA -File pet.ps1 -PrivatePack`. Character packs contain PowerShell code, so only use packs you have reviewed. The default launcher loads only the four built-in pets.
 
-## Giấy phép
+## Personal data
 
-Mã nguồn được phát hành theo [giấy phép MIT](LICENSE). Giấy phép này không bao gồm gói nhân vật cài riêng hoặc nhãn hiệu của bên thứ ba.
+Desktop Pet creates `data.json` at runtime. The file is **excluded from Git by `.gitignore`**. It contains your reminders, private calendar link, and access token. The token is encrypted using your Windows account. The calendar link is stored in plain text.
+
+**Never share this file or upload it to GitHub.** If it becomes exposed, reset your private iCal link in Google Calendar and generate a new token.
+
+## License
+
+The source code is available under the [MIT License](LICENSE). The license excludes separately installed character packs and third-party trademarks.
