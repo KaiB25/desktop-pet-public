@@ -158,7 +158,7 @@ function Update-Options {
   $d = [Windows.Controls.DockPanel]@{ Margin = '8,8,8,0' }
   $pct = New-Label ('{0:P0}' -f $cfg.petScale) 12 '#F2D896'; $pct.FontWeight = 'SemiBold'; $pct.Width = 40; $pct.TextAlignment = 'Right'; [Windows.Controls.DockPanel]::SetDock($pct, 'Right'); [void]$d.Children.Add($pct)
   $lab = New-Label (Tr 'Size') 12 '#C9C4B4'; $lab.Margin = '0,0,8,0'; [void]$d.Children.Add($lab)
-  $sl = [Windows.Controls.Slider]@{ Minimum = 0.5; Maximum = 1.5; TickFrequency = 0.05; IsSnapToTickEnabled = $true; LargeChange = 0.25; SmallChange = 0.05; Value = $cfg.petScale; Tag = $pct }
+  $sl = [Windows.Controls.Slider]@{ Minimum = 0.5; Maximum = 2.0; TickFrequency = 0.05; IsSnapToTickEnabled = $true; LargeChange = 0.25; SmallChange = 0.05; Value = $cfg.petScale; Tag = $pct }
   $sl.Add_ValueChanged({ Set-PetSize ([Math]::Round($this.Value, 2)); $this.Tag.Text = '{0:P0}' -f $cfg.petScale }); [void]$d.Children.Add($sl); [void]$sp.Children.Add($d)
   Add-Line $sp
   $lab = New-Label (Tr 'Button under the pet') 12 '#C9C4B4'; $lab.Margin = '8,0,0,6'; [void]$sp.Children.Add($lab)
