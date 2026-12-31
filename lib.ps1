@@ -94,7 +94,7 @@ function ConvertFrom-Ics([string]$text, $from = $null, $to = $null) {
     }
   }
 }
-# Nhiều sự kiện cùng giờ → một thông báo: mỗi việc một dòng, tối đa 3 dòng rồi "+N"; cùng tên (có ở cả Google lẫn Hmm) chỉ tính một
+# Nhiều sự kiện cùng giờ → một thông báo: mỗi việc một dòng, tối đa 3 dòng rồi "+N"; cùng tên chỉ tính một
 function Format-Alert($events) {
   $names = @($events.Msg | Select-Object -Unique); $h = '{0:HH:mm}' -f $events[0].At
   if ($names.Count -eq 1) { return "$($names[0]) — $h" }
@@ -155,17 +155,6 @@ function Split-Reply([string]$reply) {
   @{ Text = ($keep -join "`n").Trim(); Targets = $targets }
 }
 
-# Hmm-management /api/widget → task/khung giờ (start/end là ms UTC) thành giờ máy
-function ConvertFrom-HmmFeed([string]$json) {
-  foreach ($e in ($json | ConvertFrom-Json).events) {
-    [pscustomobject]@{
-      At = [DateTimeOffset]::FromUnixTimeMilliseconds([long]$e.start).LocalDateTime
-      End = [DateTimeOffset]::FromUnixTimeMilliseconds([long]$e.end).LocalDateTime
-      Msg = [string]$e.title; Project = [string]$e.project; AllDay = [bool]$e.allDay; Done = [bool]$e.done
-      Color = $e.color ? [string]$e.color : '#50DC96'; Uid = "hmm|$($e.title)|$($e.start)"; Src = 'Hmm'
-    }
-  }
-}
 # Pin yếu: nhắc một lần khi xuống 20%, thêm một lần khi xuống 10%; sạc hoặc thay pin (trên 25%) thì tính lại từ đầu.
 # $last = mức đã nhắc (0 = chưa); trả về mức mới và có cần nhắc không
 function Test-LowBattery([int]$pct, [bool]$charging, [int]$last) {
@@ -173,11 +162,4 @@ function Test-LowBattery([int]$pct, [bool]$charging, [int]$last) {
   $lv = $pct -le 10 ? 10 : ($pct -le 20 ? 20 : 0)
   if ($lv -and (-not $last -or $lv -lt $last)) { return @{ Last = $lv; Warn = $true } }
   @{ Last = $last; Warn = $false }
-}
-# Task đang chạy (có giờ, chưa xong, now nằm trong [At, End)) và task kế tiếp trong 2 giờ tới
-function Get-TaskNow($events, [datetime]$now) {
-  $timed = @($events | Where-Object { -not $_.AllDay -and -not $_.Done })
-  $run = @($timed | Where-Object { $_.At -le $now -and $now -lt $_.End } | Sort-Object End)
-  $next = $timed | Where-Object { $_.At -gt $now -and $_.At -le $now.AddHours(2) } | Sort-Object At | Select-Object -First 1
-  @{ Running = $run | Select-Object -First 1; All = $run; Count = $run.Count; Next = $next }
 }

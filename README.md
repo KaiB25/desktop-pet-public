@@ -13,7 +13,7 @@ Desktop Pet is a floating companion for Windows 11, built with PowerShell and WP
 - **Visibility.** Right-click to keep your pet on top of other windows or show it only when you return to the desktop.
 - **Options panel.** Right-click to choose a pet, adjust its size, or switch between English and Vietnamese. Drag an empty area of the panel to move it.
 - **Customizable button.** The round button beneath your pet shows the VS Code logo and opens your latest Claude chat by default. In the options panel, you can assign it to chat, shortcuts, the magnifier, reminders, a timer, or an app from the launcher.
-- **Reminders, timers, and calendars.** Connect Google Calendar through an iCal link or use Hmm-management. Recurring calendar events are supported. Use the arrows on the side of the panel to switch between active items. Events that start at the same time share a single notification.
+- **Reminders, timers, and calendars.** Connect Google Calendar through an iCal link. Recurring calendar events are supported. Use the arrows on the side of the panel to switch between active timers. Events that start at the same time share a single notification.
 - **Low battery alerts.** Get alerts at 20% and 10% for Logitech wireless mice and keyboards, Corsair VOID/HS70 headsets, and Bluetooth devices whose battery levels Windows reports. Check battery levels in the options panel.
 - **Alert sounds.** A timer rings until you click **OK** or 30 seconds pass. Reminders and calendar alerts sound once and repeat once after a minute if you haven't clicked **OK**. Adjust the volume or mute alerts in the options panel.
 - **Chat and voice input.** Ask Claude questions in read-only mode or use quick commands such as `timer 25 min render` and `remind me at 3pm call client`.
@@ -82,17 +82,15 @@ Run `pwsh -STA -File pet.ps1 -Demo -DemoSkin axo` to preview Bubbly Axolotl. Rep
 
 Other demo modes include `options`, `neon`, `mini`, `launch`, `lens`, `clicks`, `edges`, and `place`. Screenshots are saved to `%TEMP%\pet_demo_*.png`.
 
-## Optional integrations
+## Optional character packs
 
-**Hmm-management** is off by default. To connect, open the options panel and enter the HTTPS URL of a trusted server and a read-only token for that server. Enter `off` in the token field to disconnect.
-
-**Private character packs.** Place the `private-pack` folder next to `pet.ps1` and run `pwsh -STA -File pet.ps1 -PrivatePack`. Character packs contain PowerShell code, so only use packs you have reviewed. The default launcher loads only the four built-in pets.
+Place the `private-pack` folder next to `pet.ps1` and run `pwsh -STA -File pet.ps1 -PrivatePack`. Character packs contain PowerShell code, so only use packs you have reviewed. The default launcher loads only the four built-in pets.
 
 ## Personal data
 
-Desktop Pet creates `data.json` at runtime. The file is **excluded from Git by `.gitignore`**. It contains your reminders, private calendar link, and access token. The token is encrypted using your Windows account. The calendar link is stored in plain text.
+Desktop Pet creates `data.json` at runtime. The file is **excluded from Git by `.gitignore`**. It contains your reminders and stores your private calendar link in plain text.
 
-**Never share this file or upload it to GitHub.** If it becomes exposed, reset your private iCal link in Google Calendar and generate a new token.
+**Never share this file or upload it to GitHub.** If it becomes exposed, reset your private iCal link in Google Calendar.
 
 ## License
 

@@ -1,4 +1,4 @@
-# Bé Đậu Hũ Lửa — pet nổi trên mọi cửa sổ, giao diện Liquid Glass neon (tông như Hmm Project Management).
+# Bé Đậu Hũ Lửa — pet nổi trên mọi cửa sổ, giao diện Liquid Glass neon.
 # Kéo: di chuyển · Bấm: kho shortcut vòng cung (launcher.ps1), trong đó có Chat và Kính lúp (magnifier.ps1) · Bấm đúp: phiên chat Claude gần nhất trong VS Code · Nút tròn dưới chân: tùy chọn · Chuột phải: bảng tùy chọn (options.ps1)
 # -Demo: chạy qua các trạng thái, lưu ảnh %TEMP%\pet_demo_*.png rồi tự thoát (để soát giao diện, không đụng data.json)
 # -Demo -DemoSkin axo|ghost|tofu|neon|mini|launch|lens: bản thử ngắn chỉ cho phần đó
@@ -30,7 +30,7 @@ function Set-Glass($win) {
 }
 function To-Color([string]$hex) { [Windows.Media.ColorConverter]::ConvertFromString($hex) }
 
-# ---------- bộ style chung (màu lấy từ globals.css của Hmm: nền xanh thẫm, accent gold, neon xanh lá) ----------
+# ---------- bộ style chung (nền xanh thẫm, accent gold, neon xanh lá) ----------
 $styles = @'
 <Window.Resources>
   <LinearGradientBrush x:Key="Edge" StartPoint="0,0" EndPoint="1,1">
@@ -479,7 +479,7 @@ $petXaml = @'
       <Border CornerRadius="18" BorderThickness="1.2" Background="{StaticResource SolidGlass}" BorderBrush="{StaticResource NeonEdge}">
         <Border.Effect><DropShadowEffect x:Name="BoardGlow" Color="#ECC86E" BlurRadius="22" ShadowDepth="0" Opacity="0.85"/></Border.Effect>
       </Border>
-      <!-- thời gian còn lại: vùng sáng vàng hạ dần (như ô task Lịch Hmm), mép trên là vạch "bây giờ" lượn sóng nhẹ — vẽ lại mỗi khung hình -->
+      <!-- thời gian còn lại: vùng sáng vàng hạ dần, mép trên là vạch "bây giờ" lượn sóng nhẹ — vẽ lại mỗi khung hình -->
       <Canvas x:Name="BoardFillV" Margin="1.2" Visibility="Collapsed" IsHitTestVisible="False">
         <Path x:Name="FillPath">
           <Path.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
@@ -527,13 +527,10 @@ $petXaml = @'
           <Button x:Name="BtnOk" Content="OK" Style="{StaticResource Primary}" MinWidth="56"/>
         </StackPanel>
       </StackPanel>
-      <!-- cột nút nhỏ sát cạnh phải: thu nhỏ ở trên, dưới là mở Hmm (task) hoặc huỷ (hẹn giờ) -->
+      <!-- thu nhỏ và huỷ hẹn giờ -->
       <StackPanel HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,7,6,0">
         <Button x:Name="BtnMin" Width="18" Height="18" Padding="0" Margin="0,0,0,4" ToolTip="Minimize" Visibility="Collapsed">
           <TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Text="&#xE921;" FontSize="8"/>
-        </Button>
-        <Button x:Name="BtnHmm" Width="18" Height="18" Padding="0" ToolTip="Open Hmm-management">
-          <TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Text="&#xE8A7;" FontSize="9"/>
         </Button>
         <Button x:Name="BtnX" Width="18" Height="18" Padding="0" ToolTip="Cancel timer" Visibility="Collapsed">
           <TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Text="&#xE711;" FontSize="8"/>
@@ -568,7 +565,7 @@ $petXaml = @'
         </Border>
       </StackPanel>
     </StackPanel>
-    <!-- bảng hẹn giờ / task thu nhỏ: viên trên đầu bé, bấm để mở lại. Vùng màu còn lại co về bên trái, mép phải lượn sóng.
+    <!-- bảng hẹn giờ thu nhỏ: viên trên đầu bé, bấm để mở lại. Vùng màu còn lại co về bên trái, mép phải lượn sóng.
          Chữ vẽ 2 lớp trùng nhau: trắng ở dưới, đen ở trên và cắt đúng theo vùng màu → luôn đọc được khi mép sóng đi ngang chữ -->
     <Grid x:Name="MiniPill" Canvas.Left="70" Canvas.Top="88" Width="120" Height="30" Cursor="Hand" Visibility="Collapsed">
       <Border CornerRadius="15" Background="{StaticResource SolidGlass}">
@@ -603,7 +600,7 @@ $petXaml = @'
 $w = [Windows.Markup.XamlReader]::Parse($petXaml.Replace('<!--WUKONG-->', $wukongXaml + $heroXaml).Replace('NS', $ns).Replace('STYLES', $styles))
 foreach ($n in 'Ground', 'Squash', 'Tilt', 'Bob', 'Flame', 'ArmLRot', 'ArmRRot', 'Blink', 'Look', 'EyeL', 'EyeR', 'ArcL', 'ArcR', 'LineL', 'LineR',
   'MouthOpen', 'MouthSmile', 'MouthO', 'MouthOS', 'MouthFlat', 'Fx', 'Board', 'BoardGlow', 'BoardDot', 'BoardTitle', 'BoardCount', 'BoardMsg', 'BoardMsgHL',
-  'BtnSnooze', 'BtnOk', 'BtnX', 'BtnMin', 'NavPrev', 'NavNext', 'MiniPill', 'MiniText', 'MiniGlow', 'MiniFillV', 'MiniFill', 'MiniWave', 'MiniDark', 'Chip', 'ChipIcon', 'Bubble', 'Say', 'ClockTime', 'ClockDate', 'Hourglass', 'SandTop', 'SandBot', 'BoardFillV', 'FillPath', 'WavePath', 'Boat', 'BoatR', 'BoatT', 'BoatHull', 'MiniBoat', 'MiniBoatR', 'MiniBoatT', 'BoxS', 'BoxT', 'DateNum', 'BoardHead', 'MsgBox', 'FlipClock', 'BoardBarText', 'BtnHmm', 'BoardBtns') { Set-Variable $n $w.FindName($n) }
+  'BtnSnooze', 'BtnOk', 'BtnX', 'BtnMin', 'NavPrev', 'NavNext', 'MiniPill', 'MiniText', 'MiniGlow', 'MiniFillV', 'MiniFill', 'MiniWave', 'MiniDark', 'Chip', 'ChipIcon', 'Bubble', 'Say', 'ClockTime', 'ClockDate', 'Hourglass', 'SandTop', 'SandBot', 'BoardFillV', 'FillPath', 'WavePath', 'Boat', 'BoatR', 'BoatT', 'BoatHull', 'MiniBoat', 'MiniBoatR', 'MiniBoatT', 'BoxS', 'BoxT', 'DateNum', 'BoardHead', 'MsgBox', 'FlipClock', 'BoardBarText', 'BoardBtns') { Set-Variable $n $w.FindName($n) }
 $PetX = 65; $PetY = 150
 # ---------- chọn bé: các tên dùng trong vòng hoạt hình trỏ sang bộ hình đang chọn (xem Part trong $skins) ----------
 $skinParts = 'Flame', 'ArmLRot', 'ArmRRot', 'Blink', 'Look', 'EyeL', 'EyeR', 'ArcL', 'ArcR', 'LineL', 'LineR', 'MouthOpen', 'MouthSmile', 'MouthO', 'MouthOS', 'MouthFlat'
@@ -693,11 +690,11 @@ function Set-Skin([string]$k) {
 # ---------- dữ liệu: nhắc nhở + link lịch + phiên chat, lưu ở data.json ----------
 $dataFile = $Demo ? "$env:TEMP\pet_demo_data.json" : "$PSScriptRoot\data.json"
 # chatModel: model của Claude ngầm (sonnet nhanh, ít tốn usage; đổi "opus" nếu cần); chatCwd: thư mục Claude ngầm làm việc
-$cfg = @{ icalUrl = ''; leadMinutes = 10; chatSession = ''; chatModel = 'sonnet'; chatCwd = $env:USERPROFILE; petScale = 1.0; petSkin = 'tofu'; apps = $null; dodge = $true; onTop = $true; battery = $true; volume = 0.7; mute = $false; chip = 'vscode'; lang = 'en'; hmmUrl = ''; hmmToken = '' }
+$cfg = @{ icalUrl = ''; leadMinutes = 10; chatSession = ''; chatModel = 'sonnet'; chatCwd = $env:USERPROFILE; petScale = 1.0; petSkin = 'tofu'; apps = $null; dodge = $true; onTop = $true; battery = $true; volume = 0.7; mute = $false; chip = 'vscode'; lang = 'en' }
 $script:rem = [Collections.ArrayList]::new()
 if (-not $Demo -and (Test-Path $dataFile)) {
   $d = Get-Content $dataFile -Raw | ConvertFrom-Json
-  foreach ($k in 'icalUrl', 'chatSession', 'chatModel', 'chatCwd', 'hmmUrl', 'hmmToken', 'petSkin', 'lang') { if ($d.$k) { $cfg[$k] = $d.$k } }
+  foreach ($k in 'icalUrl', 'chatSession', 'chatModel', 'chatCwd', 'petSkin', 'lang') { if ($d.$k) { $cfg[$k] = $d.$k } }
   if ($d.leadMinutes) { $cfg.leadMinutes = [int]$d.leadMinutes }
   if ($d.petScale) { $cfg.petScale = [double]$d.petScale }
   foreach ($k in 'dodge', 'onTop', 'battery', 'mute') { if ($null -ne $d.$k) { $cfg[$k] = [bool]$d.$k } }
@@ -707,7 +704,7 @@ if (-not $Demo -and (Test-Path $dataFile)) {
   foreach ($r in $d.reminders) { [void]$script:rem.Add([pscustomobject]@{ At = [datetime]$r.at; Msg = $r.msg; Kind = $r.kind; Start = ($r.start ? [datetime]$r.start : (Get-Date)) }) }
 }
 function Save-Data {
-  @{ icalUrl = $cfg.icalUrl; leadMinutes = $cfg.leadMinutes; chatSession = $cfg.chatSession; chatModel = $cfg.chatModel; chatCwd = $cfg.chatCwd; petScale = $cfg.petScale; petSkin = $cfg.petSkin; apps = $cfg.apps; dodge = $cfg.dodge; onTop = $cfg.onTop; battery = $cfg.battery; volume = $cfg.volume; mute = $cfg.mute; chip = $cfg.chip; lang = $cfg.lang; hmmUrl = $cfg.hmmUrl; hmmToken = $cfg.hmmToken
+  @{ icalUrl = $cfg.icalUrl; leadMinutes = $cfg.leadMinutes; chatSession = $cfg.chatSession; chatModel = $cfg.chatModel; chatCwd = $cfg.chatCwd; petScale = $cfg.petScale; petSkin = $cfg.petSkin; apps = $cfg.apps; dodge = $cfg.dodge; onTop = $cfg.onTop; battery = $cfg.battery; volume = $cfg.volume; mute = $cfg.mute; chip = $cfg.chip; lang = $cfg.lang
      reminders = @($script:rem | ForEach-Object { @{ at = $_.At.ToString('o'); msg = $_.Msg; kind = $_.Kind; start = ($_.Start ? $_.Start.ToString('o') : $null) } }) } |
     ConvertTo-Json -Depth 4 | Set-Variable json
   # file có thể bị chương trình khác giữ tạm (đồng bộ / diệt virus): thử lại, không được thì mỗi giây thử tiếp
@@ -835,16 +832,14 @@ function Update-MiniWave([double]$t) {
   $MiniBoatT.X = [Math]::Max(17.0, [Math]::Min($mw - 15.0, $edge)); $MiniBoatT.Y = -1.5 + 1.3 * [Math]::Sin($t / 6); $MiniBoatR.Angle = 5 * [Math]::Sin($t / 7 + 1)
   $MiniFillV.Clip = [Windows.Media.RectangleGeometry]::new([Windows.Rect]::new(0, 0, $mw, $mh), 15, 15)
 }
-# Thứ tự trên bảng: thông báo > hẹn giờ > task Hmm đang làm. Hẹn giờ + task cùng một kiểu bảng (đồng hồ cát, đồng hồ lật, sóng);
+# Thông báo ưu tiên hơn hẹn giờ. Xếp hẹn giờ theo thời điểm kết thúc.
 # bấm thu nhỏ → bảng thành viên nhỏ trên đầu, nhớ theo khoá của mục đó (mục mới thì bảng hiện lại)
 function Update-Board {
-  $now = Get-Date; $tn = Get-TaskNow $script:hmmEvents $now
-  # mọi việc đang chạy: hẹn giờ trước, rồi task Hmm (sắp hết giờ đứng đầu); $script:pick = việc người dùng chuyển tới bằng nút tam giác
-  $lives = @($script:rem | Where-Object Kind -eq 'timer' | Sort-Object At | ForEach-Object { @{ Mode = 'timer'; X = $_; Start = ($_.Start ? $_.Start : $now); End = $_.At; Key = "timer|$($_.At.Ticks)" } }) +
-    @($tn.All | Where-Object { $_ } | ForEach-Object { @{ Mode = 'task'; X = $_; Start = $_.At; End = $_.End; Key = "task|$($_.Uid)" } })
+  $now = Get-Date
+  $lives = @($script:rem | Where-Object Kind -eq 'timer' | Sort-Object At | ForEach-Object { @{ X = $_; Start = ($_.Start ? $_.Start : $now); End = $_.At; Key = "timer|$($_.At.Ticks)" } })
   $script:liveKeys = @($lives | ForEach-Object { $_.Key }); $at = [Math]::Max(0, [array]::IndexOf($script:liveKeys, $script:pick)); $one = $lives.Count ? $lives[$at] : $null
-  $mode = $script:notes.Count ? 'note' : ($one ? $one.Mode : '')
-  $live = $mode -in 'timer', 'task'; $many = $live -and $lives.Count -gt 1
+  $mode = $script:notes.Count ? 'note' : ($one ? 'timer' : '')
+  $live = $mode -eq 'timer'; $many = $live -and $lives.Count -gt 1
   if ($live) {
     $x = $one.X; $start = $one.Start; $end = $one.End; $key = $one.Key
     $rest = $many ? (@($lives | Where-Object { $_.Key -ne $key } | ForEach-Object { '{0:HH:mm} – {1:HH:mm}  {2}' -f $_.Start, $_.End, ($_.X.Msg ? $_.X.Msg : (Tr 'Timer')) }) -join "`n") : $null
@@ -865,11 +860,10 @@ function Update-Board {
   $BoardFillV.Visibility = $lv; $Boat.Visibility = $lv; $BoardBarText.Visibility = $lv; $Hourglass.Visibility = $lv; $BtnMin.Visibility = $lv; $FlipClock.Visibility = $lv
   $BoardDot.Visibility = $nv; $BoardBtns.Visibility = $nv
   $NavPrev.Visibility = $NavNext.Visibility = $many ? 'Visible' : 'Collapsed'; $NavPrev.ToolTip = $NavNext.ToolTip = $rest; $BoardCount.Cursor = $many ? 'Hand' : $null
-  $BtnHmm.Visibility = $mode -eq 'task' ? 'Visible' : 'Collapsed'; $BtnX.Visibility = $mode -eq 'timer' ? 'Visible' : 'Collapsed'
+  $BtnX.Visibility = $lv
   $BoardBarText.HorizontalAlignment = 'Center'; $gap = $live ? 24 : 0; $BoardHead.Margin = "$gap,0,$($live ? 14 : 0),0"; $MsgBox.Margin = "$gap,4,0,0"   # cột trống bên trái cho thuyền
   if ($live) {
-    if ($mode -eq 'task') { $BoardTitle.Text = $x.Project ? $x.Project.ToUpper() : ''; }
-    else { $BoardTitle.Text = (Tr 'Timer').ToUpper(); $BtnX.Tag = $x }
+    $BoardTitle.Text = (Tr 'Timer').ToUpper(); $BtnX.Tag = $x
     $BoardCount.Text = $many ? "$($at + 1)/$($lives.Count)" : ''; $BoardCount.ToolTip = $rest
     Set-Flip (Format-Left $left)
     $BoardMsg.Text = $x.Msg; $BoardMsg.Visibility = $x.Msg ? 'Visible' : 'Collapsed'; $BoardMsgHL.Visibility = $BoardMsg.Visibility
@@ -891,7 +885,6 @@ function Move-Pick([int]$step) {
 $NavPrev.Add_MouseLeftButtonDown({ $_.Handled = $true; Move-Pick -1 }); $NavNext.Add_MouseLeftButtonDown({ $_.Handled = $true; Move-Pick 1 })
 $BoardCount.Add_MouseLeftButtonDown({ if ($this.Cursor) { $_.Handled = $true; Move-Pick 1 } })
 foreach ($b in $NavPrev, $NavNext) { $b.Add_MouseEnter({ $this.Opacity = 1.0 }); $b.Add_MouseLeave({ $this.Opacity = 0.45 }) }
-$BtnHmm.Add_Click({ if ($cfg.hmmUrl -match '^https://\S+$') { Start-Process $cfg.hmmUrl } else { Set-Hmm } })
 $BtnMin.Add_Click({ $script:minKey = $script:boardKey; Update-Board })
 $MiniPill.Add_MouseLeftButtonDown({ $_.Handled = $true; $script:minKey = ''; Update-Board })
 $BtnOk.Add_Click({ Stop-Sound; if ($script:notes.Count) { $script:notes.RemoveAt(0) }; Wake; Update-Board })
@@ -972,10 +965,9 @@ function New-Timer {
 function Show-Upcoming {
   $d = New-Dlg 'Coming up'
   $lb = [Windows.Controls.ListBox]@{ Height = 240 }
-  $today = (Get-Date).Date; $now = Get-Date
+  $today = (Get-Date).Date
   $rows = @($script:rem | ForEach-Object { @{ At = $_.At; Rem = $_; Text = "$(Tr ($_.Kind -eq 'timer' ? '[Timer]' : '[Reminder]'))  $($_.Msg)" } }) +
-    @($script:events | Where-Object { $_.At -ge $today -and $_.At -lt $today.AddDays(3) } | ForEach-Object { @{ At = $_.At; AllDay = $_.AllDay; Text = "$(Tr '[Calendar]')  $($_.Msg)" } }) +
-    @($script:hmmEvents | Where-Object { -not $_.Done -and $_.End -gt $now -and $_.At -lt $today.AddDays(3) } | ForEach-Object { @{ At = $_.At; AllDay = $_.AllDay; Text = "[Hmm]  $($_.Msg)" + ($_.Project ? " · $($_.Project)" : '') } })
+    @($script:events | Where-Object { $_.At -ge $today -and $_.At -lt $today.AddDays(3) } | ForEach-Object { @{ At = $_.At; AllDay = $_.AllDay; Text = "$(Tr '[Calendar]')  $($_.Msg)" } })
   foreach ($r in $rows | Sort-Object { $_.At.Date }, { -not $_.AllDay }, { $_.At }) {   # theo giờ, việc cả ngày đứng đầu ngày đó
     [void]$lb.Items.Add([Windows.Controls.ListBoxItem]@{ Tag = $r.Rem; Content = ('{0}  {1}' -f ($r.AllDay ? $r.At.ToString('dd/MM ') + (Tr 'all day') : $r.At.ToString('HH:mm dd/MM')), $r.Text) })
   }
@@ -983,8 +975,6 @@ function Show-Upcoming {
   [void]$d.Panel.Children.Add($lb)
   if (-not $cfg.icalUrl) { Add-Text $d.Panel 'Google Calendar not connected (right-click > Google Calendar).' '#979C8E' }
   elseif ($script:calErr) { Add-Text $d.Panel ((Tr 'Calendar error: {0}') -f $script:calErr) '#F27A7A' }
-  if (-not (Get-HmmToken)) { Add-Text $d.Panel 'Hmm-management not connected (right-click > Hmm-management).' '#979C8E' }
-  elseif ($script:hmmErr) { Add-Text $d.Panel ((Tr 'Hmm error: {0}') -f $script:hmmErr) '#F27A7A' }
   $row = Add-Row $d.Panel
   [void](Add-Btn $row 'Delete selected' {
     $sel = $this.Tag.SelectedItem
@@ -1222,70 +1212,10 @@ $http = [System.Net.Http.HttpClient]::new(); $http.Timeout = [TimeSpan]::FromSec
 $script:icsTask = $null; $script:events = @(); $script:nextFetch = 0; $script:calErr = $null
 $notified = [Collections.Generic.HashSet[string]]::new()
 
-# ---------- Hmm-management: task của tôi qua /api/widget (token pm_ mức Đọc, tải mỗi 5 phút) ----------
-$hmmHttp = [System.Net.Http.HttpClient]::new(); $hmmHttp.Timeout = [TimeSpan]::FromSeconds(20)
-$script:hmmTask = $null; $script:hmmBody = $null; $script:hmmEvents = @(); $script:hmmNext = 0; $script:hmmErr = $null
 $en = [cultureinfo]::GetCultureInfo('en-US')
-# token lưu mã hoá DPAPI (chỉ tài khoản Windows này giải được)
-function Get-HmmToken {
-  if ($Demo -or $cfg.hmmUrl -notmatch '^https://\S+$') { return $null }
-  if ($cfg.hmmToken) { try { return [Net.NetworkCredential]::new('', (ConvertTo-SecureString $cfg.hmmToken)).Password } catch {} }
-  return $null
-}
-function Set-Hmm {
-  $a = Ask 'Connect Hmm-management' @(
-    'Read-level pm_… token (Hmm > Account > MCP access > Create token). Leave empty to keep the current one; type "off" to disconnect.',
-    'App URL') @('', $cfg.hmmUrl)
-  if (-not $a) { return }
-  $tok = $a[0].Trim()
-  $url = $a[1].Trim().TrimEnd('/')
-  if ($tok -ne 'off' -and ($url -cnotmatch '^https://[^/?#@\s]+(?:/[^?#\s]*)?$' -or
-      -not [Uri]::IsWellFormedUriString($url, 'Absolute') -or
-      (-not $tok -and ($url -cne $cfg.hmmUrl -or -not $cfg.hmmToken)))) {
-    Talk 'Enter the HTTPS app URL and a token for this server.'
-    return
-  }
-  if ($tok -eq 'off') { $cfg.hmmToken = ''; $script:hmmEvents = @(); Talk 'Hmm disconnected.' }
-  elseif ($tok) {
-    if ($tok -notmatch '^pm_\S+$') { Talk 'The Hmm token must start with pm_.'; return }
-    $cfg.hmmToken = ConvertTo-SecureString $tok -AsPlainText -Force | ConvertFrom-SecureString
-  }
-  if ($tok -ne 'off') { $cfg.hmmUrl = $url }
-  Save-Data; $script:hmmErr = $null; $script:hmmNext = 0
-  if ($tok -ne 'off') { Talk 'Connecting to Hmm…' }
-}
 function Update-Clock([datetime]$now) {
   $vi = $cfg.lang -eq 'vi'; $ClockTime.Text = $now.ToString('HH:mm'); $DateNum.Text = $now.ToString('dd'); $ClockDate.Text = $vi ? $weekVi[[int]$now.DayOfWeek] : $now.ToString('ddd', $en).ToUpper()
   $ClockTime.Parent.ToolTip = $now.ToString('dddd, d MMMM yyyy', ($vi ? [cultureinfo]'vi-VN' : $en))
-}
-function Update-Hmm([datetime]$now) {
-  # tải nền: SendAsync → đọc nội dung → phân tích
-  if (-not $script:hmmTask -and -not $script:hmmBody -and $script:t -ge $script:hmmNext) {
-    $script:hmmNext = $script:t + 20 * 300
-    $tok = Get-HmmToken
-    if ($tok) {
-      $req = [Net.Http.HttpRequestMessage]::new([Net.Http.HttpMethod]::Get, "$($cfg.hmmUrl)/api/widget")
-      $req.Headers.Authorization = [Net.Http.Headers.AuthenticationHeaderValue]::new('Bearer', $tok)
-      $script:hmmTask = $hmmHttp.SendAsync($req)
-    }
-  }
-  if ($script:hmmTask -and $script:hmmTask.IsCompleted) {
-    if ($script:hmmTask.Status -ne 'RanToCompletion') { $script:hmmErr = $script:hmmTask.Exception.InnerException.Message }
-    elseif ($script:hmmTask.Result.IsSuccessStatusCode) { $script:hmmBody = $script:hmmTask.Result.Content.ReadAsStringAsync() }
-    else {
-      $code = [int]$script:hmmTask.Result.StatusCode
-      $script:hmmErr = "HTTP $code" + ($code -in 401, 403 ? ' — ' + (Tr 'token invalid, expired or disabled') : '')
-    }
-    $script:hmmTask = $null
-  }
-  if ($script:hmmBody -and $script:hmmBody.IsCompleted) {
-    $first = $script:hmmEvents.Count -eq 0 -and -not $script:hmmErr
-    try { $script:hmmEvents = @(ConvertFrom-HmmFeed $script:hmmBody.Result); $script:hmmErr = $null } catch { $script:hmmErr = Tr 'Could not read Hmm data' }
-    $script:hmmBody = $null
-    if ($first -and -not $script:hmmErr) { Talk ((Tr 'Hmm connected: {0} tasks in the next 8 days.') -f @($script:hmmEvents | Where-Object { -not $_.Done }).Count) }
-  }
-  # chân: đồng hồ + ngày
-  Update-Clock $now
 }
 
 # trả RAM thừa về cho Windows sau việc nặng (đóng bảng, đọc lịch…): đợi vài giây cho lắng rồi dọn một lần lúc bé rảnh, ~40 ms
@@ -1312,15 +1242,14 @@ function Update-EverySecond {
     } else { $script:calErr = $script:icsTask.Exception.InnerException.Message }
     $script:icsTask = $null
   }
-  Update-Hmm $now
+  Update-Clock $now
   if (-not $Demo) { Update-Battery $now }
-  $hit = foreach ($e in @($script:events) + @($script:hmmEvents)) {
-    if ($e.AllDay -or $e.Done -or -not $e.At) { continue }
+  $hit = foreach ($e in $script:events) {
+    if ($e.AllDay -or -not $e.At) { continue }
     if ($now -ge $e.At.AddMinutes(-$cfg.leadMinutes) -and $now -lt $e.At.AddMinutes(1) -and $notified.Add("$($e.Uid)|$($e.At)")) { $e }
   }
   foreach ($g in $hit | Sort-Object At | Group-Object At) {   # cùng giờ thì gộp một thông báo
-    $hmm = @($g.Group | Where-Object Src -eq 'Hmm').Count
-    Push-Note ($hmm -eq 0 ? 'Calendar · up next' : ($hmm -eq $g.Count ? 'Hmm · up next' : 'Coming up')) (Format-Alert $g.Group)
+    Push-Note 'Calendar · up next' (Format-Alert $g.Group)
   }
 }
 
@@ -1442,20 +1371,23 @@ function Step-Demo([int]$t) {
   if ($DemoSkin -eq 'tasks') {   # nhiều việc cùng lúc: chuyển qua lại, gộp thông báo, danh sách theo giờ
     function Test-It([bool]$ok, [string]$what) { [Console]::Error.WriteLine(($ok ? 'ok   ' : 'FAIL ') + $what) }
     function Send-Down($el) { $a = [Windows.Input.MouseButtonEventArgs]::new([Windows.Input.Mouse]::PrimaryDevice, 0, 'Left'); $a.RoutedEvent = [Windows.UIElement]::MouseLeftButtonDownEvent; $el.RaiseEvent($a) }
-    $ev = { param($msg, $a, $b, $src = 'Hmm') $o = (Get-Date -Second 0 -Millisecond 0); [pscustomobject]@{ At = $o.AddMinutes($a); End = $o.AddMinutes($b); Msg = $msg; Project = 'Errands and shopping'; AllDay = $false; Done = $false; Color = '#e76624'; Uid = "demo|$msg"; Src = $src } }
+    $ev = { param($msg, $id) [pscustomobject]@{ At = $eventTime; Msg = $msg; AllDay = $false; Uid = "demo|$id" } }
     switch ($t) {
-      5 { Set-Skin 'axo'; $script:hmmEvents = @((& $ev 'Task A' -20 25), (& $ev 'Task B' -10 40), (& $ev 'Task C' -5 60)); Update-Board; Test-It ($BoardMsg.Text -eq 'Task A' -and $BoardCount.Text -eq '1/3' -and $NavNext.Visibility -eq 'Visible') 'three tasks: soonest end first, 1/3' }
+      5 { Set-Skin 'axo'; Add-Rem (Get-Date).AddMinutes(60) 'Task C' 'timer'; Add-Rem (Get-Date).AddMinutes(25) 'Task A' 'timer'; Add-Rem (Get-Date).AddMinutes(40) 'Task B' 'timer'; Test-It ($BoardMsg.Text -eq 'Task A' -and $BoardCount.Text -eq '1/3' -and $NavNext.Visibility -eq 'Visible') 'three tasks: soonest end first, 1/3' }
       12 { Save-Snap 'tasks1'; Send-Down $NavNext; Test-It ($BoardMsg.Text -eq 'Task B' -and $BoardCount.Text -eq '2/3' -and $BoardCount.ToolTip -match 'Task A' -and $BoardCount.ToolTip -match 'Task C' -and $BoardCount.ToolTip -notmatch 'Task B') 'right triangle: next task, tooltip lists the others' }
       14 { Update-EverySecond; Test-It ($BoardMsg.Text -eq 'Task B') 'stays on the chosen task'; Send-Down $NavPrev; Send-Down $NavPrev; Test-It ($BoardMsg.Text -eq 'Task C') 'left triangle wraps around'; Send-Down $BoardCount; Test-It ($BoardMsg.Text -eq 'Task A') 'clicking the count also moves on' }
-      16 { Add-Rem (Get-Date).AddMinutes(20) 'render' 'timer'; Test-It ($BoardMsg.Text -eq 'render' -and $BoardCount.Text -eq '1/4') 'a new timer shows first'; $script:rem[0].At = (Get-Date).AddMinutes(95); Update-Board }
-      17 { Save-Snap 'tasks3'; Send-Down $NavNext; Test-It ($BoardMsg.Text -eq 'Task A' -and $BtnX.Visibility -ne 'Visible') 'tasks can be reached behind the timer' }
+      16 { Add-Rem (Get-Date).AddMinutes(20) 'render' 'timer'; Test-It ($BoardMsg.Text -eq 'render' -and $BoardCount.Text -eq '1/4') 'a new timer shows first' }
+      17 { Save-Snap 'tasks3'; Send-Down $NavNext; Test-It ($BoardMsg.Text -eq 'Task A' -and $BtnX.Visibility -eq 'Visible' -and $BtnX.Tag.Msg -eq 'Task A') 'cancel button targets the selected timer' }
       18 { $BtnMin.RaiseEvent([Windows.RoutedEventArgs]::new([Windows.Controls.Primitives.ButtonBase]::ClickEvent)); Test-It ($MiniPill.Visibility -eq 'Visible' -and $MiniPill.ToolTip -match 'Task B') 'minimized pill lists the others too' }
-      20 { $script:rem.Clear(); $script:hmmEvents = @(& $ev 'Task A' -20 25); $script:minKey = ''; Update-Board; Test-It ($BoardCount.Text -eq '' -and $NavNext.Visibility -ne 'Visible') 'one task: no triangles' }
-      22 { $script:events = @((& $ev 'Weekly review' 5 30 'cal'), (& $ev 'Client call about the DQM 3PN edit' 5 30 'cal'), (& $ev 'Standup' 5 30 'cal')); $script:hmmEvents = @((& $ev 'Standup' 5 30), (& $ev 'Export V2' 5 30)); Update-EverySecond; Test-It ($script:notes.Count -eq 1 -and $script:notes[0].Title -eq 'Coming up' -and @($script:notes[0].Msg -split "`n").Count -eq 4) 'same start: one merged notice, duplicate counted once'; Update-EverySecond; Test-It ($script:notes.Count -eq 1) 'announced only once' }
+      20 { $script:rem.Clear(); Add-Rem (Get-Date).AddMinutes(25) 'Task A' 'timer'; $script:minKey = ''; Update-Board; Test-It ($BoardCount.Text -eq '' -and $NavNext.Visibility -ne 'Visible') 'one task: no triangles' }
+      22 { $eventTime = (Get-Date).AddMinutes(5)
+           $script:events = @(& $ev 'Weekly review' 1; & $ev 'Client call' 2; & $ev 'Standup' 3; & $ev 'Standup' 4; & $ev 'Export V2' 5)
+           Update-EverySecond; Test-It ($script:notes.Count -eq 1 -and $script:notes[0].Title -eq 'Calendar · up next' -and @($script:notes[0].Msg -split "`n").Count -eq 4) 'same start: one merged notice, duplicate counted once'
+           Update-EverySecond; Test-It ($script:notes.Count -eq 1) 'announced only once' }
       24 { Test-It ($script:lastSound -eq 'bell') 'calendar notice rings the bell'; $script:lastSound = ''; $script:notes[0].At = (Get-Date).AddSeconds(-61); Update-EverySecond; $r1 = $script:lastSound; $script:lastSound = ''; $script:notes[0].At = (Get-Date).AddSeconds(-200); Update-EverySecond; Test-It ($r1 -eq 'bell' -and -not $script:lastSound) 'rings once more after a minute, then stops' }
       26 { Add-Rem (Get-Date).AddSeconds(-1) 'done' 'timer'; Update-EverySecond; $on = $script:lastSound -eq 'alarm' -and $script:alarmEnd; Play-Sound 'soft'; Test-It ($on -and $script:lastSound -eq 'alarm') 'timer starts the alarm, softer sounds do not cut in'
            $BtnOk.RaiseEvent([Windows.RoutedEventArgs]::new([Windows.Controls.Primitives.ButtonBase]::ClickEvent)); Test-It (-not $script:alarmEnd) 'OK stops the alarm'; Play-Sound 'alarm'; $script:alarmEnd = (Get-Date).AddSeconds(-1); Update-EverySecond; Test-It (-not $script:alarmEnd) 'alarm stops by itself after 30 s' }
-      30 { Save-Snap 'tasks2'; $script:notes.Clear(); Add-Rem (Get-Date).AddMinutes(3) 'early' 'remind'
+      30 { Save-Snap 'tasks2'; $script:notes.Clear(); $script:rem.Clear(); Add-Rem (Get-Date).AddMinutes(3) 'early' 'remind'
            $script:probe = [Windows.Threading.DispatcherTimer]::new(); $script:probe.Interval = [TimeSpan]::FromMilliseconds(500)
            $script:probe.Add_Tick({ $script:probe.Stop(); $dlg = [Windows.PresentationSource]::CurrentSources | ForEach-Object RootVisual | Where-Object { $_ -is [Windows.Window] -and $_.Title -eq 'Coming up' }
              $box = $dlg.FindName('Panel').Children | Where-Object { $_ -is [Windows.Controls.ListBox] }; $got = @($box.Items | ForEach-Object { [string]$_.Content }); Test-It ($got.Count -eq 6 -and $got[0] -match 'early' -and -not (Compare-Object $got ($got | Sort-Object { $_.Substring(0, 5) }) -SyncWindow 0)) 'coming up: one list in time order'; $dlg.Close() })
@@ -1563,23 +1495,23 @@ function Step-Demo([int]$t) {
     return
   }
   switch ($t) {
-    5 { $script:hmmEvents = @([pscustomobject]@{ At = (Get-Date).AddMinutes(-20); End = (Get-Date).AddMinutes(25); Msg = 'Edit DQM 3PN TVC v2'; Project = 'DQM'; AllDay = $false; Done = $false; Color = '#e76624'; Uid = 'demo'; Src = 'Hmm' }) }
+    5 { Add-Rem (Get-Date).AddMinutes(25) 'Edit DQM 3PN TVC v2' 'timer' }
     20 { Save-Snap 'idle'; Start-Act 'wave' }
     32 { Save-Snap 'task' }
     60 { Set-PetSize 0.75 }
     36 { Save-Snap 'wave'; Push-Note 'Reminder' 'Team meeting 14:30 — prep the DQM edit' -Snooze }
-    80 { Save-Snap 'note75' 96; Set-PetSize 1; $script:notes.Clear(); [void]$script:rem.Add([pscustomobject]@{ At = (Get-Date).AddMinutes(25); Msg = 'Render V2 and export the final TVC master'; Kind = 'timer'; Start = (Get-Date).AddMinutes(-15) }); Update-Board }
+    80 { Save-Snap 'note75' 96; Set-PetSize 1; $script:notes.Clear(); $script:rem.Clear(); [void]$script:rem.Add([pscustomobject]@{ At = (Get-Date).AddMinutes(25); Msg = 'Render V2 and export the final TVC master'; Kind = 'timer'; Start = (Get-Date).AddMinutes(-15) }); Update-Board }
     110 { Save-Snap 'timer' }
     161 { $script:rem.Clear(); Update-Board; Start-Act 'dance' }
     172 { Save-Snap 'dance'; Start-Act 'sneeze'; Set-PetSize 1.5 }
     192 { Save-Snap 'sneeze'; Toggle-Chat
           [void](Add-Msg 'remind me at 3pm call the client' $true); [void](Add-Msg 'Okay, I''ll remind you at 15:00 28/12: call the client' $false)
           [void](Add-Msg 'Summarize the DQM 3PN script for me' $true); [void](Add-Msg 'Thinking…' $false); Set-Status 'Thinking…' '#ECC86E' }
-    225 { Save-ChatShot; $chat.Hide(); Set-Skin 'ghost'; $script:notes.Clear(); $script:hmmEvents = @(); Update-Board }
+    225 { Save-ChatShot; $chat.Hide(); Set-Skin 'ghost'; $script:notes.Clear(); Update-Board }
     245 { Save-Snap 'ghost' }
     246 { Start-Act 'huff' }
     258 { Save-Snap 'ghosthuff'; Start-Act 'tsun' }
-    264 { Save-Snap 'ghosttsun'; $script:hmmEvents = @([pscustomobject]@{ At = (Get-Date).AddMinutes(-20); End = (Get-Date).AddMinutes(25); Msg = 'Edit DQM 3PN TVC v2'; Project = 'DQM'; AllDay = $false; Done = $false; Color = '#e76624'; Uid = 'demo'; Src = 'Hmm' }); Push-Note 'Reminder' 'Team meeting 14:30' -Snooze }
+    264 { Save-Snap 'ghosttsun'; Add-Rem (Get-Date).AddMinutes(25) 'Edit DQM 3PN TVC v2' 'timer'; Push-Note 'Reminder' 'Team meeting 14:30' -Snooze }
     290 { Save-Snap 'ghostnote'; $script:notes.Clear(); Update-Board }
     320 { Save-Snap 'ghosttask'; $w.Close() }
   }
@@ -1827,6 +1759,6 @@ Set-PetSize $cfg.petScale
 Set-Skin $cfg.petSkin
 Set-Lang $cfg.lang
 
-$w.Add_Loaded({ [Windows.Media.CompositionTarget]::add_Rendering($onFrame); $second.Start(); Update-Board; Update-Hmm (Get-Date); if (-not $Demo) { Talk $pet.Hello } })
+$w.Add_Loaded({ [Windows.Media.CompositionTarget]::add_Rendering($onFrame); $second.Start(); Update-Board; Update-Clock (Get-Date); if (-not $Demo) { Talk $pet.Hello } })
 [void]$w.ShowDialog()
 $http.Dispose()

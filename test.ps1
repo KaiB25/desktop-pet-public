@@ -72,24 +72,6 @@ Check (Format-Alert $same) "09:00 · A`n09:00 · B`n09:00 · C`n+2" 'gộp thôn
 Check (Format-Alert @($same[0])) 'A — 09:00' 'một sự kiện'
 'OK lich lap'
 
-# Hmm feed
-$ms = { param($s) [DateTimeOffset]::new([datetime]$s).ToUnixTimeMilliseconds() }
-$feed = @{ now = 0; events = @(
-  @{ title = 'Dựng V2'; start = (& $ms '2026-12-28 09:30'); end = (& $ms '2026-12-28 10:30'); color = '#e76624'; project = 'DQM' },
-  @{ title = 'Xong rồi'; start = (& $ms '2026-12-28 09:00'); end = (& $ms '2026-12-28 11:00'); done = $true; color = '#338ced' },
-  @{ title = 'Cả ngày'; start = (& $ms '2026-12-28'); end = (& $ms '2026-12-29'); allDay = $true; color = '#338ced' },
-  @{ title = 'Họp'; start = (& $ms '2026-12-28 11:15'); end = (& $ms '2026-12-28 12:00'); color = '#00a888' }) } | ConvertTo-Json -Depth 4
-$hm = @(ConvertFrom-HmmFeed $feed)
-Check $hm.Count 4 'hmm số'
-Check $hm[0].At ([datetime]'2026-12-28 09:30') 'hmm giờ'
-Check $hm[0].Project 'DQM' 'hmm dự án'
-$tn = Get-TaskNow $hm ([datetime]'2026-12-28 10:00')
-Check $tn.Running.Msg 'Dựng V2' 'đang chạy (bỏ task xong + cả ngày)'
-Check $tn.Count 1 'số đang chạy'; Check @($tn.All).Count 1 'danh sách đang chạy'
-Check $tn.Next.Msg 'Họp' 'kế tiếp trong 2h'
-Check (Get-TaskNow $hm ([datetime]'2026-12-28 07:00')).Next $null 'ngoài 2h thì không có'
-'OK hmm'
-
 # English commands
 Check (ConvertFrom-When '3pm' $now) ([datetime]'2026-12-28 15:00') '3pm'
 Check (ConvertFrom-When '2:30 pm' $now) ([datetime]'2026-12-28 14:30') '2:30 pm'
@@ -160,7 +142,7 @@ $missing = foreach ($name in 'pet', 'heroes', 'battery', 'launcher', 'magnifier'
     foreach ($el in $cmd.CommandElements | Select-Object -Skip 1) { $el.FindAll({ $args[0] -is [Management.Automation.Language.StringConstantExpressionAst] -and $args[0].StringConstantType -ne 'BareWord' }, $false) | ForEach-Object Value }
   }
   $texts += foreach ($m in $ast.FindAll({ $args[0] -is [Management.Automation.Language.AssignmentStatementAst] -and $args[0].Left.Extent.Text -match '^\$lines' }, $true)) { $m.Right.FindAll({ $args[0] -is [Management.Automation.Language.StringConstantExpressionAst] -and $args[0].StringConstantType -ne 'BareWord' }, $true) | ForEach-Object Value }
-  $texts | Where-Object { $_ -cmatch '[A-Z][a-z]+.*' -and $_ -notmatch '^#|^\{0|^\$|^[A-Z][a-z]+(Visible|Collapsed)|wav|Segoe|^E:|^http|^Msg$|^Visible$|^Hidden$|^Hmm$' -and -not $viText.ContainsKey($_) } | Sort-Object -Unique | ForEach-Object { "${name}: $_" }
+  $texts | Where-Object { $_ -cmatch '[A-Z][a-z]+.*' -and $_ -notmatch '^#|^\{0|^\$|^[A-Z][a-z]+(Visible|Collapsed)|wav|Segoe|^E:|^http|^Msg$|^Visible$|^Hidden$' -and -not $viText.ContainsKey($_) } | Sort-Object -Unique | ForEach-Object { "${name}: $_" }
 }
 $missing = @($missing) + @([regex]::Matches([IO.File]::ReadAllText("$PSScriptRoot\heroes.ps1"), "(?:Name|Hello) = '((?:[^']|'')+)'") | ForEach-Object { $_.Groups[1].Value.Replace("''", "'") } | Where-Object { -not $viText.ContainsKey($_) })
 # bỏ qua dữ liệu mẫu của các bản thử

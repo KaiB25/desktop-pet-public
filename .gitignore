@@ -1,4 +1,4 @@
-# Cấu hình cá nhân: chứa link lịch bí mật, token Hmm, nhắc nhở. KHÔNG đưa lên GitHub
+# Cấu hình cá nhân: chứa link lịch bí mật, nhắc nhở. KHÔNG đưa lên GitHub
 data.json
 data*.json
 .env

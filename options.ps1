@@ -127,9 +127,9 @@ function Update-Options {
   Add-Line $sp
   Add-Tiles $sp @(@(0xEA8F, 'Reminder', { New-Reminder }), @(0xE916, 'Timer', { New-Timer }), @(0xE787, 'Coming up', { Show-Upcoming }))
   Add-Line $sp
-  foreach ($c in @('Google Calendar', [bool]$cfg.icalUrl, { Set-Calendar }), @('Hmm-management', [bool](Get-HmmToken), { Set-Hmm })) {
-    [void](Add-Line2 $sp 0xE71B $c[0] (New-Label (Tr ($c[1] ? 'Connected' : 'Not connected')) 11 ($c[1] ? '#50DC96' : '#979C8E')) { $go = $this.Tag; Close-Options; & $go } $c[2])
-  }
+  $connected = [bool]$cfg.icalUrl
+  $status = New-Label (Tr ($connected ? 'Connected' : 'Not connected')) 11 ($connected ? '#50DC96' : '#979C8E')
+  [void](Add-Line2 $sp 0xE71B 'Google Calendar' $status { Close-Options; Set-Calendar } $null)
   foreach ($b in $script:batts) {   # pin các thiết bị đọc được
     $col = $b.Charging -or $b.Percent -gt 50 ? '#50DC96' : ($b.Percent -gt 20 ? '#FFD23F' : '#FF6B6B')
     $row = Add-Line2 $sp 0xE83F (Format-Device $b.Name) (New-Label ("$($b.Percent)%" + ($b.Charging ? ' ⚡' : '')) 11 $col) { } $null; $row.Cursor = 'Arrow'; $row.ToolTip = $b.Name
